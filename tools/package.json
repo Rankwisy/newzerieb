@@ -1,0 +1,16 @@
+{
+  "name": "zerieb-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "brand": "node build-brand.mjs ..",
+    "images": "node compress-images.mjs ../images"
+  },
+  "dependencies": {
+    "@fontsource/noto-kufi-arabic": "^5",
+    "harfbuzzjs": "^1",
+    "opentype.js": "^2",
+    "png-to-ico": "^3",
+    "sharp": "^0.35"
+  }
+}
