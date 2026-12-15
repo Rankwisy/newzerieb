@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" style="scroll-behavior:smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZERIEB: Fashion, Jewellery, Beauty &amp; Lifestyle, in the Spirit of Ziryab</title>
+<meta name="description" content="Zerieb is a house of taste inspired by Ziryab, the 9th-century arbiter of style. Fashion, jewellery, beauty and lifestyle, edited with restraint.">
+<meta name="theme-color" content="#0B1F17">
+<link rel="canonical" href="https://zerieb.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== ZERIEB (from TEMPLATE FOR LUXURY) — edit tokens here only ===== */
+:root{
+  --bg:#0B1F17;        /* deep Córdoba green */
+  --ivory:#F7F2E4;
+  --text:#EDE6CF;
+  --ink:#161A17;
+  --accent:#C6A862;    /* antique gold */
+  --gold-dark:#8A6F32;
+  --line:rgba(237,230,207,.18);
+  --font-head:'Jost',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-head);font-weight:300;text-transform:uppercase;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,7vw,4.8rem)}
+h2{font-size:clamp(2rem,4.5vw,3.25rem)}
+h3{font-size:1.15rem;letter-spacing:.08em}
+em{font-family:var(--font-serif);font-style:italic;text-transform:none;letter-spacing:0}
+.eyebrow{font-family:var(--font-head);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:block}
+section,footer{padding:7rem 1.5rem}
+.wrap{max-width:1200px;margin:0 auto}
+@media(min-width:768px){section,footer{padding:8rem 3rem}}
+.light{background:var(--ivory);color:var(--ink)}
+.light .eyebrow{color:var(--gold-dark)}
+.light h1,.light h2,.light h3{color:var(--bg)}
+.btn{display:inline-block;font-family:var(--font-head);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;padding-bottom:.4rem;border-bottom:1px solid currentColor;transition:opacity .3s;background:none;border-top:0;border-left:0;border-right:0;color:inherit;cursor:pointer}
+.btn:hover{opacity:.6}
+.btn.solid{border:1px solid var(--bg);background:var(--bg);color:var(--ivory);padding:1.1rem 2.4rem}
+.btn.solid:hover{background:transparent;color:var(--bg);opacity:1}
+.head{max-width:720px}
+.head p{margin-top:1.5rem;opacity:.8}
+
+/* Andalusian lattice (pure CSS) */
+.lattice{background-image:repeating-conic-gradient(from 45deg at 50% 50%,rgba(198,168,98,.10) 0 25%,transparent 0 50%);background-size:56px 56px}
+
+/* NAV */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;mix-blend-mode:difference}
+nav.top .logo{font-family:var(--font-head);letter-spacing:.35em;font-size:.95rem;color:#fff}
+nav.top ul{display:flex;gap:2.5rem;list-style:none}
+nav.top a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#fff}
+.burger{display:none;background:none;border:0;width:32px;height:20px;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;right:0;height:1px;background:#fff;transition:.3s}
+.burger i:nth-child(1){top:4px}.burger i:nth-child(2){top:14px}
+.menu-open .burger i:nth-child(1){top:9px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:9px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 1.5rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.menu-open .mobile-menu{opacity:1;visibility:visible}
+.mobile-menu a{font-family:var(--font-head);font-weight:300;font-size:2rem;text-transform:uppercase;letter-spacing:.05em;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.menu-open{overflow:hidden}
+@media(max-width:767px){nav.top{padding:1.2rem 1.5rem}nav.top ul{display:none}.burger{display:block}}
+@media(min-width:768px){.mobile-menu{display:none}}
+
+/* REVEAL */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease;transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;
+  background:linear-gradient(90deg,var(--bg) 40%,rgba(11,31,23,.55)),url(images/hero.png) center/cover,var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.7;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.hero::before{background-image:repeating-conic-gradient(from 45deg at 50% 50%,rgba(198,168,98,.14) 0 25%,transparent 0 50%);background-size:64px 64px}
+.hero .wrap{position:relative}
+.hero p.badge{font-family:var(--font-head);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;margin:2rem 0 2.5rem;opacity:.8}
+
+/* FOUR HOUSES */
+.houses{display:grid;gap:1.5rem;margin-top:3.5rem}
+@media(min-width:700px){.houses{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.houses{grid-template-columns:repeat(4,1fr)}}
+.house .ph{aspect-ratio:4/5;margin-bottom:1.2rem;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:1.2rem;transition:transform .8s}
+.house:hover .ph{transform:scale(1.02)}
+.house .ph span{font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--ivory)}
+.g1{background:linear-gradient(160deg,#17382a,#0B1F17)}
+.g2{background:linear-gradient(160deg,#8A6F32,#3b2e10)}
+.g3{background:linear-gradient(160deg,#6b3a3a,#2a1212)}
+.g4{background:linear-gradient(160deg,#2f4a52,#0f1d22)}
+.house small{font-family:var(--font-head);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;display:block;margin:.3rem 0 .6rem}
+.house p{font-size:.95rem;opacity:.8}
+
+/* LEGEND */
+.intro{display:grid;gap:3rem}
+@media(min-width:900px){.intro{grid-template-columns:1fr 1fr;gap:6rem;align-items:start}}
+.intro .lead{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.3}
+.cols{display:grid;gap:3rem;margin-top:4rem}
+@media(min-width:768px){.cols.three{grid-template-columns:repeat(3,1fr)}}
+.stat b{display:block;font-family:var(--font-head);font-weight:300;font-size:clamp(3rem,6vw,4.5rem);color:var(--accent);line-height:1}
+.stat span{font-family:var(--font-head);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;display:block;margin:1rem 0 .6rem}
+.stat p{opacity:.7;font-size:.95rem}
+
+/* JOURNAL */
+.posts{display:grid;gap:2rem;margin-top:3.5rem}
+@media(min-width:768px){.posts{grid-template-columns:1.4fr 1fr 1fr}}
+.post .ph{aspect-ratio:4/5;margin-bottom:1rem;transition:transform .8s}
+.post:hover .ph{transform:scale(1.02)}
+.post small{font-family:var(--font-head);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark)}
+.post h3{margin:.4rem 0}
+.post p{font-size:.95rem;opacity:.75}
+
+/* THE EDIT (affiliate placeholders) */
+.edit{display:grid;gap:1.5rem;margin-top:3.5rem}
+@media(min-width:768px){.edit{grid-template-columns:repeat(4,1fr)}}
+.item{border:1px solid var(--line);padding:1.2rem;transition:border-color .3s}
+.item:hover{border-color:var(--accent)}
+.item .ph{aspect-ratio:1;margin-bottom:1rem;background:linear-gradient(135deg,#143326,#0B1F17)}
+.item small{font-family:var(--font-head);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.item h3{font-size:.95rem;margin:.3rem 0 .8rem}
+.item .btn{font-size:.65rem}
+.note{margin-top:2rem;font-size:.8rem;opacity:.5}
+
+/* NEWSLETTER */
+.news{display:grid;gap:3rem}
+@media(min-width:900px){.news{grid-template-columns:1fr 1fr;gap:6rem;align-items:end}}
+form{display:grid;gap:1.6rem}
+label{font-family:var(--font-head);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase}
+input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(22,26,23,.35);padding:.7rem 0;font:inherit;color:var(--ink);border-radius:0}
+input:focus{outline:none;border-color:var(--bg)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);text-align:center;padding:5rem 1.5rem}
+footer .logo{font-family:var(--font-head);letter-spacing:.4em;font-size:1.1rem;margin-bottom:1.5rem}
+footer .why{max-width:520px;margin:0 auto 2rem;font-family:var(--font-serif);font-style:italic;font-size:1.1rem;opacity:.75}
+footer .links{font-family:var(--font-head);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;margin-bottom:2rem}
+footer .links a{margin:0 .8rem}
+footer small{opacity:.5;font-size:.8rem}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a href="#" class="logo">ZERIEB</a>
+  <ul>
+    <li><a href="#houses">The Houses</a></li>
+    <li><a href="#legend">Ziryab</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#edit">The Edit</a></li>
+    <li><a href="#letter">Newsletter</a></li>
+  </ul>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#houses">The Houses</a>
+  <a href="#legend">Ziryab</a>
+  <a href="#journal">Journal</a>
+  <a href="#edit">The Edit</a>
+  <a href="#letter">Newsletter</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">— Fashion · Jewellery · Beauty · Lifestyle</span>
+    <h1>The art of<br><em>living</em> well,<br>since Córdoba</h1>
+    <p class="badge">A house of taste · Inspired by Ziryab, 9th century</p>
+    <a href="#houses" class="btn">Enter the houses →</a>
+  </div>
+</section>
+
+<!-- FOUR HOUSES -->
+<section class="light" id="houses">
+  <div class="wrap">
+    <span class="eyebrow">— The Four Houses</span>
+    <h2>Four ways to<br><em>dress</em> a life</h2>
+    <div class="houses">
+      <a class="house" href="#journal"><div class="ph g1" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(images/wardrobe.png);background-size:cover;background-position:center"><span>The Wardrobe</span></div><small>Fashion</small><p>Seasonal dressing, tailoring and the quiet rules of getting dressed well.</p></a>
+      <a class="house" href="#journal"><div class="ph g2" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(images/treasury.png);background-size:cover;background-position:center"><span>The Treasury</span></div><small>Jewellery</small><p>Gold, stones and heirloom craft, from the souk to the maison.</p></a>
+      <a class="house" href="#journal"><div class="ph g3" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(images/atelier.png);background-size:cover;background-position:center"><span>The Atelier</span></div><small>Beauty</small><p>Scent, skin and hair: rituals worth keeping.</p></a>
+      <a class="house" href="#journal"><div class="ph g4" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(images/salon.png);background-size:cover;background-position:center"><span>The Salon</span></div><small>Lifestyle</small><p>Table, music, travel and the home, composed with restraint.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- LEGEND -->
+<section id="legend">
+  <div class="wrap intro">
+    <div>
+      <span class="eyebrow">— The Legend</span>
+      <p class="lead">In ninth-century Córdoba, a musician from Baghdad taught a court how to dress, dine and adorn itself.</p>
+    </div>
+    <div>
+      <h2 style="font-size:1.4rem;letter-spacing:.04em;margin-bottom:1.5rem">Ziryab did not follow fashion. He set the seasons.</h2>
+      <p>Born in Baghdad and settled in Andalusia, Ziryab is traditionally credited with a wardrobe that changed with the weather, new ways of cutting hair, fragrance and grooming, and a dinner served in courses on fine glass.</p>
+      <p style="margin-top:1rem">Zerieb carries that spirit forward: taste as a discipline, beauty as a daily practice, and luxury as something quietly considered.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cols three">
+      <div class="stat reveal"><b>789</b><span>Born in Baghdad</span><p>A pupil of the court's finest musicians, and a rival to his own master.</p></div>
+      <div class="stat reveal"><b>822</b><span>Arrives in Córdoba</span><p>Welcomed by Emir Abd al-Rahman II, he becomes the court's arbiter of style.</p></div>
+      <div class="stat reveal"><b>4</b><span>Houses of taste</span><p>Fashion, jewellery, beauty and lifestyle: the world he shaped, edited for today.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="light" id="journal">
+  <div class="wrap">
+    <span class="eyebrow">— The Journal</span>
+    <h2>Stories worth<br><em>reading</em> slowly</h2>
+    <div class="posts">
+      <a class="post" href="#"><div class="ph g1" style="background:url(images/journal-seasons.png) center/cover"></div><small>Fashion · Legacy</small><h3>The man who invented the seasonal wardrobe</h3><p>How Ziryab's rules for summer whites and winter furs still shape how we dress.</p></a>
+      <a class="post" href="#"><div class="ph g2" style="background:url(images/journal-gold.png) center/cover"></div><small>Jewellery</small><h3>Andalusian gold, reconsidered</h3><p>Filigree and geometry from Córdoba to the modern maison.</p></a>
+      <a class="post" href="#"><div class="ph g3" style="background:url(images/journal-scent.png) center/cover"></div><small>Beauty</small><h3>A short history of the scented ritual</h3><p>Oud, rose and the quiet art of fragrance.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- THE EDIT -->
+<section id="edit">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">— The Edit</span>
+      <h2>Chosen <em>pieces</em>, never crowded</h2>
+      <p>A short list of what we would wear, wear on the skin and bring home. Each season, one considered edit.</p>
+    </div>
+    <div class="edit">
+      <div class="item"><div class="ph lattice"></div><small>Fashion</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
+      <div class="item"><div class="ph lattice"></div><small>Jewellery</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
+      <div class="item"><div class="ph lattice"></div><small>Beauty</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
+      <div class="item"><div class="ph lattice"></div><small>Lifestyle</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
+    </div>
+    <p class="note">Some links may earn Zerieb a commission, at no cost to you.</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="light" id="letter" style="border-top:1px solid rgba(22,26,23,.1)">
+  <div class="wrap news">
+    <div>
+      <h2>The <em>seasonal</em><br>letter</h2>
+      <p style="margin-top:1.5rem;opacity:.8">One considered email each season: the edit, the story and what to wear next. Nothing in between.</p>
+    </div>
+    <!-- Wire action to Formspree/Netlify Forms/Klaviyo etc. -->
+    <form action="#" method="post">
+      <div><label for="e">Email *</label><input id="e" name="email" type="email" required></div>
+      <button class="btn solid" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">ZERIEB</div>
+  <p class="why">Zerieb takes its name from Ziryab, the Baghdad-born polymath who brought refinement to Córdoba.</p>
+  <p class="links"><a href="#houses">Houses</a><a href="#journal">Journal</a><a href="#edit">The Edit</a><a href="#">Privacy</a></p>
+  <small>© 2026 Zerieb. All rights reserved.</small>
+</footer>
+
+<script>
+const b=document.querySelector('.burger'),de=document.documentElement;
+const setMenu=o=>{de.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>setMenu(!de.classList.contains('menu-open'));
+document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>setMenu(false));
+document.querySelectorAll('.eyebrow,section h2,.head p,.lead,.intro p,.house,.post,.item,.news>div,form,footer>*').forEach(el=>{
+  el.classList.add('reveal');
+  el.style.setProperty('--d',(el.parentElement.querySelectorAll(':scope>.reveal').length%4)*.12+'s');
+});
+de.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
