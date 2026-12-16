@@ -129,6 +129,10 @@ html{scroll-padding-top:9rem}
 
 /* JOURNAL */
 .posts{display:grid;gap:2rem;margin-top:3.5rem}
+.archive-grid{display:grid;gap:3rem;align-items:center}@media(min-width:900px){.archive-grid{grid-template-columns:1fr 1fr;gap:6rem}}
+.archive-img{aspect-ratio:4/5;background-size:cover;background-position:center}
+.archive-tag{font-family:var(--font-head);letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;color:var(--accent);margin:.8rem 0 1.5rem}
+.archive-posts{margin:2rem 0}.archive-posts .post{display:block;border-top:1px solid var(--line);padding:1.2rem 0}
 .posts.two{max-width:900px}@media(min-width:768px){.posts.two{grid-template-columns:1fr 1fr}}
 @media(min-width:768px){.posts{grid-template-columns:1.4fr 1fr 1fr}}
 .post .ph{aspect-ratio:4/5;margin-bottom:1rem;transition:transform .8s}
@@ -232,6 +236,20 @@ footer small{opacity:.5;font-size:.8rem}
 </section>
 
 <!-- JOURNAL -->
+<section class="archive-home" id="archive">
+  <div class="wrap archive-grid">
+    <div class="archive-img" role="img" aria-label="A model in a structured emerald wool coat before an ornate Moorish arch" style="background-image:url(https://media.zerieb.com/journal-seasons.webp)"></div>
+    <div class="archive-copy">
+      <span class="eyebrow">— The Zerieb Archive</span>
+      <h2>Fashion History <em>&amp; Style</em></h2>
+      <p class="archive-tag">The Evolution of Elegance</p>
+      <p class="lead">From the refined cultural world of medieval Córdoba to the fashion capitals and luxury destinations of today, discover the people, places and movements that shaped the way the world dresses, lives and defines elegance.</p>
+      <div class="archive-posts"><a class="post" href="/magazine/the-ziryab-table/"><small>From the archive</small><h3>The Ziryab table: why the order of a meal still matters</h3><p>Tradition credits a ninth-century musician with soup, main and dessert, a leather cloth and a glass in place of metal. What do the sources actually say, and what can a modern table borrow?</p></a></div>
+      <a href="/fashion-history/" class="btn">Explore Fashion History &amp; Style →</a>
+    </div>
+  </div>
+</section>
+
 <section class="light" id="journal">
   <div class="wrap">
     <span class="eyebrow">— The Journal</span>

@@ -1,6 +1,7 @@
 // Builds the inner pages (magazine, categories, legacy, policy pages, articles), site.css, sitemap.xml and robots.txt.
 // Usage (from the repo root): node tools/build-pages.mjs
 // Add stories by editing tools/articles.json, then re-run. No dependencies.
+import { INTRO, CATEGORIES, PERIODS, TIMELINE, SOURCES } from './archive-data.mjs';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -41,6 +42,23 @@ const write = (rel, content) => {
 // ---------- shared stylesheet: the home page's own CSS + a few inner-page rules ----------
 const homeCss = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
 const extraCss = `
+/* ===== archive ===== */
+.arch-hero{padding:6rem 0 5rem;background-size:cover;background-position:center}
+.arch-hero h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1.05;margin:1rem 0}
+.arch-sub{font-family:var(--font-head);letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:var(--accent);margin-bottom:2.5rem}
+.arch-intro{max-width:680px}.arch-intro p{margin-bottom:1.1rem;font-size:1.1rem;opacity:.9}
+.arch-head{display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:2.5rem}
+.arch-letter{font-family:var(--font-serif);font-size:3rem;line-height:1;color:var(--accent)}.light .arch-letter{color:var(--gold-dark)}
+.arch-head h2{margin-bottom:.6rem}
+.arch-themes-label{font-family:var(--font-head);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;margin:2.5rem 0 1rem}
+.arch-themes{list-style:none;columns:2;column-gap:3rem;max-width:900px}.arch-themes li{padding:.55rem 0;border-bottom:1px solid rgba(128,128,128,.25);break-inside:avoid;opacity:.9}
+@media(max-width:700px){.arch-themes{columns:1}}
+.arch-periods{list-style:none;display:grid;gap:0;max-width:900px}.arch-periods li{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1.6rem 0;border-top:1px solid rgba(22,26,23,.15)}
+.arch-periods .n{font-family:var(--font-serif);font-size:1.6rem;color:var(--gold-dark)}.arch-periods h3{margin-bottom:.4rem}.arch-periods p{opacity:.8}
+.arch-timeline{list-style:none;margin:3.5rem 0 0;padding-left:2rem;border-left:1px solid var(--accent);max-width:760px}
+.arch-timeline li{position:relative;padding:0 0 2.4rem 1.5rem}.arch-timeline li::before{content:'';position:absolute;left:calc(-2rem - 5px);top:.45rem;width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+.arch-timeline h3{margin-bottom:.3rem}.arch-timeline p{opacity:.8}
+
 /* ===== inner pages ===== */
 body{padding-top:9.5rem}@media(max-width:767px){body{padding-top:4.6rem}}
 .pagehead{padding:5rem 1.5rem 3.5rem}
@@ -303,6 +321,34 @@ textPage('/privacy/', 'Privacy Policy | Zerieb',
 <h2>Changes</h2>
 <p>We will update this page when our practices change. Last updated: 16 December 2026.</p>`);
 
+
+// ---------- /fashion-history/ (The Zerieb Archive) ----------
+const archC = crumbs([['Home', '/'], ['Fashion History & Style', '/fashion-history/']]);
+const archStories = articles.filter(a => a.archive);
+const archHeroImg = MEDIA + '/hero.webp';
+const archCats = CATEGORIES.map(c => {
+  const st = archStories.filter(a => a.archive === c.id);
+  return `<section class="${c.id === 'capitals' || c.id === 'icons' ? '' : 'light'} arch-cat" id="${c.id}"><div class="wrap"><div class="arch-head"><span class="arch-letter">${c.label}</span><div><h2>${c.title}</h2><p class="lead">${c.text}</p></div></div>
+${st.length ? storyList(st) : ''}<p class="arch-themes-label">Themes we explore</p><ul class="arch-themes">${c.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div></section>`;
+}).join('\n');
+const archLd = ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Fashion History & Style: The Evolution of Elegance', description: 'The history of fashion, fashion capitals, luxury traditions and the evolution of elegance.', url: SITE + '/fashion-history/', inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: 'Zerieb', url: SITE } });
+write('fashion-history/index.html', shell({
+  url: '/fashion-history/', title: 'Fashion History & Style: The Evolution of Elegance | ZERIEB',
+  desc: 'Discover the history of fashion, iconic fashion capitals, luxury traditions and the evolution of elegance across civilizations, cultures and centuries.',
+  image: archHeroImg, extraLd: [archC.ld, archLd],
+  body: `<section class="arch-hero" style="background-image:linear-gradient(180deg,rgba(11,31,23,.55),rgba(11,31,23,.92)),url(${archHeroImg})" role="img" aria-label="A woman in a pale robe walking through an arched, tiled courtyard with a fountain"><div class="wrap">${archC.html}<span class="eyebrow">— The Zerieb Archive</span><h1>Fashion History <em>&amp; Style</em></h1><p class="arch-sub">The Evolution of Elegance</p><div class="arch-intro">${INTRO.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
+${archStories.length ? `<section class="light"><div class="wrap"><h2>From the <em>archive</em></h2>${storyList(archStories)}</div></section>` : ''}
+${archCats}
+<section class="light arch-ages" id="ages"><div class="wrap"><div class="arch-head"><span class="arch-letter">E</span><div><h2>Fashion Through the Ages</h2><p class="lead">A chronological exploration of fashion, from the ancient world to today. Each period will link to its stories as they are published.</p></div></div>
+<ol class="arch-periods">${PERIODS.map(([t, d], i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ol></div></section>
+<section id="timeline"><div class="wrap"><span class="eyebrow">— Timeline</span><h2>Milestones in style <em>and luxury</em></h2>
+<p class="lead" style="max-width:640px">These are starting points for stories, not a straight line from one city to the next. Ideas, textiles and techniques moved along trade routes and between courts in many directions, and different civilizations developed their own traditions of dress in parallel.</p>
+<ol class="arch-timeline">${TIMELINE.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
+<section class="light"><div class="wrap"><div class="prose"><h2>How we write history</h2><p>We separate documented history from later accounts and legend, and we say so when a claim is traditional or disputed. We use museum and scholarly references, and we never copy other publications. See our <a href="/editorial-policy/">editorial policy</a> and <a href="/ziryab-legacy/">The Ziryab Legacy</a>.</p>
+<h2>Starting references</h2><ol class="sources">${SOURCES.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ol></div></div></section>
+${newsletterBox()}`,
+}));
+
 // ---------- articles, sitemap, robots ----------
 
 // ---------- Arabic article pages (/ar/magazine/<slug>/) ----------
@@ -344,7 +390,7 @@ em{font-style:normal;color:var(--accent)}.light em{color:var(--gold-dark)}
 articlePage(preview, true);
 
 const urls = [
-  ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.map(s => [`/${s.slug}/`, '0.8']), ['/ziryab-legacy/', '0.8'],
+  ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.map(s => [`/${s.slug}/`, '0.8']), ['/ziryab-legacy/', '0.8'], ['/fashion-history/', '0.9'],
   ['/about/', '0.5'], ['/contact/', '0.4'], ['/editorial-policy/', '0.4'], ['/privacy/', '0.3'],
   ...articles.map(a => [`/magazine/${a.slug}/`, '0.7', false, a.updated || a.date]),
   ...articles.filter(a => a.ar).map(a => [`/ar/magazine/${a.slug}/`, '0.6', false, a.updated || a.date]),
