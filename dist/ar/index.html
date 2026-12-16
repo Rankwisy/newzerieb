@@ -121,6 +121,7 @@ html{scroll-padding-top:9rem}
 /* JOURNAL */
 .posts{display:grid;gap:2rem;margin-top:3.5rem}
 @media(min-width:768px){.posts{grid-template-columns:1.4fr 1fr 1fr}}
+.posts.two{max-width:900px}@media(min-width:768px){.posts.two{grid-template-columns:1fr 1fr}}
 .post .ph{aspect-ratio:4/5;margin-bottom:1rem;transition:transform .8s}
 .post:hover .ph{transform:scale(1.02)}
 .post small{font-family:var(--font-head);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark)}
@@ -236,10 +237,9 @@ em{font-style:normal;color:var(--accent)}
   <div class="wrap">
     <span class="eyebrow">— المجلة</span>
     <h2>حكاياتٌ تستحقّ<br>أن تُقرأ <em>على مهل</em></h2>
-    <div class="posts">
-      <a class="post" href="#"><div class="ph g1" style="background:url(https://media.zerieb.com/journal-seasons.webp) center/cover"></div><small>أزياء · إرث</small><h3>الرجل الذي ابتكر خزانة الفصول</h3><p>كيف لا تزال قواعد زرياب في أبيض الصيف وفِراء الشتاء ترسم طريقتنا في اللباس.</p></a>
-      <a class="post" href="#"><div class="ph g2" style="background:url(https://media.zerieb.com/journal-gold.webp) center/cover"></div><small>مجوهرات</small><h3>الذهب الأندلسي بنظرةٍ جديدة</h3><p>الفيلغري والهندسة، من قرطبة إلى دور الأزياء الحديثة.</p></a>
-      <a class="post" href="#"><div class="ph g3" style="background:url(https://media.zerieb.com/journal-scent.webp) center/cover"></div><small>جمال</small><h3>تاريخٌ موجز للطقس العطري</h3><p>العود والورد وفنُّ العطر الهادئ.</p></a>
+    <div class="posts two">
+      <a class="post" href="/ar/magazine/the-ziryab-table/"><div class="ph g4" style="background:url(https://media.zerieb.com/salon.webp) center/cover" role="img" aria-label="مائدة مضاءة بالشموع عليها فاكهة وكؤوس وعود في فضاء أندلسي"></div><small>أسلوب حياة</small><h3>مائدة زرياب: لماذا يهمّ ترتيب الوجبة إلى اليوم</h3><p>تنسب الروايات التقليدية إلى موسيقيٍّ من القرن التاسع ترتيبَ الطعام: حساء فطبقٌ رئيسي فحلوى، ومفرشٌ من الجلد، وكأسٌ من الزجاج بدل المعدن. فماذا تقول المصادر فعلًا، وماذا يمكن لمائدة اليوم أن تستعير؟</p></a>
+      <a class="post" href="/ar/magazine/gulf-interiors-andalusian-courtyards/"><div class="ph g1" style="background:url(https://media.zerieb.com/hero.webp) center/cover" role="img" aria-label="امرأة بثوبٍ فاتح تمشي في فناءٍ مقوَّس مزخرف بالبلاط وفيه نافورة"></div><small>أسلوب حياة</small><h3>أفنية وضوء وماء: البيوت الخليجية وبنات عمومتها الأندلسية</h3><p>منطقتان وجوابٌ واحد عن الحرّ والخصوصية والضيافة: بيتٌ ينعطف إلى الداخل حول فناء. ما الذي يجمع البيت الخليجي القديم بفناء قرطبة، وكيف نستعير الفكرة في بيوتنا؟</p></a>
     </div>
   </div>
 </section>
