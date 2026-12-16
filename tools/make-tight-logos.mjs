@@ -8,7 +8,7 @@ for (const [src, dst, bg] of [['lockup-en-light', 'lockup-en-light-tight', '#0B1
   const { info } = await sharp(png).trim({ threshold: 12 }).toBuffer({ resolveWithObject: true });
   const x = -info.trimOffsetLeft, y = -info.trimOffsetTop, pad = 6, w = info.width + 2 * pad, h = info.height + 2 * pad;
   fs.writeFileSync(R + dst + '.svg', fs.readFileSync(R + src + '.svg', 'utf8')
-    .replace('width="1200" height="520" viewBox="0 0 1200 520"', `width="${w}" height="${h}" viewBox="${x - pad} ${y - pad} ${w} ${h}"`));
+    .replace(/width="\d+" height="\d+" viewBox="0 0 \d+ \d+"/, `width="${w}" height="${h}" viewBox="${x - pad} ${y - pad} ${w} ${h}"`));
 }
 await sharp(Buffer.from(fs.readFileSync(R + 'lockup-en-tight.svg')), { density: 158 }).resize({ width: 800 }).flatten({ background: '#FFFFFF' }).png().toFile(R + 'logo-email.png');
 // Newsletter header: the logo centred on a wide white canvas, so it stays centred and small in any column width.
