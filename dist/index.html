@@ -66,7 +66,7 @@ section,footer{padding:7rem 1.5rem}
 .lattice{background-image:repeating-conic-gradient(from 45deg at 50% 50%,rgba(198,168,98,.10) 0 25%,transparent 0 50%);background-size:56px 56px}
 
 /* NAV */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;background:var(--bg);border-bottom:1px solid var(--line)}html{scroll-padding-top:5rem}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 3rem;background:var(--bg);border-bottom:1px solid var(--line)}html{scroll-padding-top:6rem}nav.top .logo img{display:block;height:40px;width:auto}
 nav.top .logo{font-family:var(--font-head);letter-spacing:.35em;font-size:.95rem;color:#fff}
 nav.top ul{display:flex;gap:2.5rem;list-style:none}
 nav.top a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#fff}
@@ -79,7 +79,7 @@ nav.top a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;tex
 .menu-open .mobile-menu{opacity:1;visibility:visible}
 .mobile-menu a{font-family:var(--font-head);font-weight:300;font-size:2rem;text-transform:uppercase;letter-spacing:.05em;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .menu-open{overflow:hidden}
-@media(max-width:767px){nav.top{padding:1.2rem 1.5rem}nav.top ul{display:none}.burger{display:block}}
+@media(max-width:767px){nav.top{padding:.8rem 1.5rem}nav.top .logo img{height:34px}nav.top ul{display:none}.burger{display:block}}
 @media(min-width:768px){.mobile-menu{display:none}}
 
 /* REVEAL */
@@ -159,7 +159,7 @@ footer small{opacity:.5;font-size:.8rem}
 <body>
 
 <nav class="top">
-  <a href="#" class="logo">ZERIEB</a>
+  <a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="95" height="40"></a>
   <ul>
     <li><a href="#houses">The Houses</a></li>
     <li><a href="/magazine/">Magazine</a></li>

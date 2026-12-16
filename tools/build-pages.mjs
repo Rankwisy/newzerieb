@@ -42,11 +42,11 @@ const write = (rel, content) => {
 const homeCss = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
 const extraCss = `
 /* ===== inner pages ===== */
-html{scroll-padding-top:5rem}
-.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center;padding:1.4rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
-@media(min-width:768px){.bar{padding:1.5rem 3rem}}
+html{scroll-padding-top:6rem}
+.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:768px){.bar{padding:.9rem 3rem}}
 @media(max-width:600px){.bar{padding:.9rem 1.25rem;gap:.4rem 1.2rem}.bar ul{gap:.2rem 1.1rem}.bar a{font-size:.62rem;letter-spacing:.16em}}
-.bar .logo{font-family:var(--font-head);letter-spacing:.35em;font-size:.95rem}
+.bar .logo img{display:block;height:40px;width:auto}
 .bar ul{display:flex;flex-wrap:wrap;gap:.5rem 2rem;list-style:none}
 .bar a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
 .pagehead{padding:5rem 1.5rem 3.5rem}
@@ -80,7 +80,7 @@ write('site.css', homeCss.trim() + '\n' + extraCss);
 
 // ---------- page shell ----------
 const NAV = [['Magazine', '/magazine/'], ['Ziryab Legacy', '/ziryab-legacy/'], ['About', '/about/'], ['Contact', '/contact/']];
-const header = () => `<header class="bar"><a href="/" class="logo">ZERIEB</a><nav aria-label="Main"><ul>${NAV.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav></header>`;
+const header = () => `<header class="bar"><a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="95" height="40"></a><nav aria-label="Main"><ul>${NAV.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav></header>`;
 const footer = () => `<footer>
   <img src="/brand/lockup-en-light.svg" alt="Zerieb" width="220" height="95" style="margin:0 auto 1rem">
   <p class="links">${SECTIONS.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join('')}</p>
