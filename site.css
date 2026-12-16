@@ -101,6 +101,7 @@ html{scroll-padding-top:9rem}
 
 /* JOURNAL */
 .posts{display:grid;gap:2rem;margin-top:3.5rem}
+.posts.two{max-width:900px}@media(min-width:768px){.posts.two{grid-template-columns:1fr 1fr}}
 @media(min-width:768px){.posts{grid-template-columns:1.4fr 1fr 1fr}}
 .post .ph{aspect-ratio:4/5;margin-bottom:1rem;transition:transform .8s}
 .post:hover .ph{transform:scale(1.02)}
