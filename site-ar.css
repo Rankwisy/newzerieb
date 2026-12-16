@@ -1,0 +1,10 @@
+/* Arabic article overrides */
+:root{--font-head:'Noto Kufi Arabic',sans-serif;--font-body:'Noto Naskh Arabic',serif;--font-serif:'Noto Naskh Arabic',serif}
+body{font-size:1.08rem;line-height:1.95}
+h1,h2,h3,.eyebrow,.mast-nav a,.mast-sub,.burger span,.btn,label,.post small,.crumbs,.byline,.mobile-menu a,footer .links{letter-spacing:0!important;text-transform:none!important;font-weight:400}
+h1,h2{line-height:1.4}
+em{font-style:normal;color:var(--accent)}.light em{color:var(--gold-dark)}
+.prose h2{letter-spacing:0}
+.prose ul,.prose ol{padding-left:0;padding-right:1.4rem}
+.prose blockquote{font-style:normal;font-size:1.4rem;padding-left:0;padding-right:1.5rem;border-left:0;border-right:2px solid var(--accent)}
+.news form{text-align:right}

@@ -87,7 +87,7 @@ const crumbs = items => ({
   ld: ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: SITE + c[1] })) }),
 });
 
-const shell = ({ url, title, desc, body, extraLd = [], noindex = false, image = OG, ogType = 'website', banner = '' }) => `<!doctype html>
+const shell = ({ url, title, desc, body, extraLd = [], noindex = false, image = OG, ogType = 'website', banner = '', alt = '' }) => `<!doctype html>
 <html lang="en" style="scroll-behavior:smooth">
 <head>
 <meta charset="UTF-8">
@@ -96,6 +96,7 @@ const shell = ({ url, title, desc, body, extraLd = [], noindex = false, image = 
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#0B1F17">
 ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${SITE}${url}">
+${alt}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -145,7 +146,7 @@ const articlePage = (a, preview = false) => {
   const related = articles.filter(x => x.slug !== a.slug && x.section === a.section).slice(0, 3);
   const body = `<section class="pagehead" style="padding-bottom:3rem"><div class="wrap" style="max-width:720px">${c.html}
 <span class="eyebrow">— ${s.name}</span><h1 style="font-size:clamp(2.2rem,5.5vw,3.6rem)">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
-<p class="byline">By ${esc(a.author)} · <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${a.readingTime} min read</p></div></section>
+<p class="byline">By ${esc(a.author)} · <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${a.readingTime} min read${a.ar ? ` · <a href="/ar/magazine/${a.slug}/" hreflang="ar" lang="ar">اقرأ بالعربية</a>` : ''}</p></div></section>
 <section class="light"><div class="wrap"><article class="prose">
 <figure><img src="${MEDIA}/${a.image}" alt="${esc(a.imageAlt)}" width="1000" height="1333" loading="eager"><figcaption>${esc(a.imageCredit)}</figcaption></figure>
 ${a.body}
@@ -164,7 +165,9 @@ ${newsletterBox()}`;
   });
   write(`magazine/${a.slug}/index.html`, shell({
     url, title: `${a.title} | Zerieb`, desc: a.dek, body, extraLd: [c.ld, article], noindex: preview,
-    image: `${MEDIA}/${a.image}`, ogType: 'article',
+    image: `${MEDIA}/${a.image}`, ogType: 'article', alt: a.ar ? `<link rel="alternate" hreflang="en" href="${SITE}${url}">
+<link rel="alternate" hreflang="ar" href="${SITE}/ar${url}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${url}">` : '',
     banner: preview ? '<div class="notice">Template preview: placeholder text, not a real story</div>' : '',
   }));
 };
@@ -301,13 +304,50 @@ textPage('/privacy/', 'Privacy Policy | Zerieb',
 <p>We will update this page when our practices change. Last updated: 16 December 2026.</p>`);
 
 // ---------- articles, sitemap, robots ----------
-articles.forEach(a => articlePage(a));
+
+// ---------- Arabic article pages (/ar/magazine/<slug>/) ----------
+const AR_SEC = { fashion: 'أزياء', jewellery: 'مجوهرات', beauty: 'جمال', lifestyle: 'أسلوب حياة' };
+const arDate = d => new Date(d).toLocaleDateString('ar-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const arNav = [['الأزياء', '/ar/#houses'], ['المجوهرات', '/ar/#houses'], ['الجمال', '/ar/#houses'], ['أسلوب الحياة', '/ar/#houses'], ['المجلة', '/ar/#journal'], ['زرياب', '/ar/#legend']];
+const arHeader = enUrl => '<header class="mast" id="mast"><div class="mast-row"><a class="mast-sub" href="/ar/#letter">اشترك</a><a href="/ar/" class="logo" aria-label="زرياب"><img src="/brand/lockup-ar-light-tight.svg" alt="زرياب" width="104" height="64"></a><button class="burger" aria-label="القائمة" aria-expanded="false"><span>القائمة</span><u><i></i><i></i></u></button></div><nav class="mast-nav" aria-label="القائمة الرئيسية"><ul>' + arNav.map(([n, h]) => '<li><a href="' + h + '">' + n + '</a></li>').join('') + '<li><a href="' + enUrl + '" hreflang="en" lang="en">English</a></li></ul></nav></header><div class="mobile-menu" id="mobile-menu">' + arNav.map(([n, h]) => '<a href="' + h + '">' + n + '</a>').join('') + '<a href="' + enUrl + '" hreflang="en" lang="en">English</a></div><script>const m=document.getElementById("mast"),b=document.querySelector(".burger"),de=document.documentElement,f=()=>m.classList.toggle("scrolled",scrollY>(m.classList.contains("scrolled")?10:80)),s=o=>{de.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)};addEventListener("scroll",f,{passive:true});f();b.onclick=()=>s(!de.classList.contains("menu-open"));document.querySelectorAll("#mobile-menu a").forEach(a=>a.onclick=()=>s(false))</script>';
+const arFooter = () => '<footer><img src="/brand/lockup-ar-light.svg" alt="زرياب" width="220" height="95" style="margin:0 auto 1rem"><p class="links"><a href="/ar/">الرئيسية</a><a href="/">English</a></p><small>© ٢٠٢٦ زرياب. جميع الحقوق محفوظة.<br>تصدر عن <span dir="ltr">' + ADDRESS + '</span></small></footer>';
+const arNews = () => '<section class="light" id="letter" style="border-top:1px solid rgba(22,26,23,.1)"><div class="wrap news"><div><h2>الرسالة <em>الموسمية</em></h2><p style="margin-top:1.5rem;opacity:.8">رسالةٌ واحدةٌ مدروسة في كل فصل: الاختيارات والحكاية وما نرتديه تاليًا. لا شيء بينها.</p></div><form action="https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN + '" method="post"><div><label for="e">البريد الإلكتروني *</label><input id="e" name="email" type="email" required></div><button class="btn solid" type="submit">اشترك</button></form></div></section>';
+const arCss = homeCssAr => homeCssAr;
+const articlePageAr = a => {
+  const t = a.ar, s = SECTIONS.find(x => x.slug === a.section), url = '/ar/magazine/' + a.slug + '/', enUrl = '/magazine/' + a.slug + '/';
+  const body = '<section class="pagehead" style="padding-bottom:3rem"><div class="wrap" style="max-width:720px"><p class="crumbs"><a href="/ar/">الرئيسية</a> / ' + esc(AR_SEC[a.section]) + '</p><span class="eyebrow">— ' + esc(AR_SEC[a.section]) + '</span><h1 style="font-size:clamp(2rem,5vw,3.2rem)">' + esc(t.title) + '</h1><p class="dek">' + esc(t.dek) + '</p><p class="byline">بقلم ' + esc(t.author) + ' · <time datetime="' + a.date + '">' + arDate(a.date) + '</time> · ' + t.readingTime + ' دقائق للقراءة · <a href="' + enUrl + '" hreflang="en" lang="en">Read in English</a></p></div></section>'
+    + '<section class="light"><div class="wrap"><article class="prose"><figure><img src="' + MEDIA + '/' + a.image + '" alt="' + esc(t.imageAlt) + '" width="1000" height="1333" loading="eager"><figcaption>' + esc(t.imageCredit) + '</figcaption></figure>' + t.body
+    + (a.sources && a.sources.length ? '<h2>المصادر</h2><ol class="sources" dir="ltr" style="text-align:left">' + a.sources.map(x => '<li>' + (x.url ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.label) + '</a>' : esc(x.label)) + '</li>').join('') + '</ol>' : '')
+    + '<div class="authorbox"><strong>' + esc(t.author) + '</strong><br>' + esc(t.authorBio) + '</div></article></div></section>' + arNews();
+  const ldA = ld({ '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.dek, inLanguage: 'ar', image: MEDIA + '/' + a.image, datePublished: a.date, dateModified: a.updated || a.date, author: { '@type': 'Organization', name: t.author }, publisher: { '@type': 'Organization', name: 'Zerieb', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, mainEntityOfPage: SITE + url });
+  const html = shell({ url, title: t.title + ' | زرياب', desc: t.dek, body, extraLd: [ldA], image: MEDIA + '/' + a.image, ogType: 'article',
+    alt: '<link rel="alternate" hreflang="en" href="' + SITE + enUrl + '">\n<link rel="alternate" hreflang="ar" href="' + SITE + url + '">\n<link rel="alternate" hreflang="x-default" href="' + SITE + enUrl + '">' })
+    .replace('<html lang="en"', '<html lang="ar" dir="rtl"')
+    .replace(/<header class="mast"[\s\S]*?<\/script>/, arHeader(enUrl))
+    .replace(/<footer>[\s\S]*?<\/footer>/, arFooter())
+    .replace('<link rel="stylesheet" href="/site.css">', '<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/site.css">\n<link rel="stylesheet" href="/site-ar.css">');
+  write('ar/magazine/' + a.slug + '/index.html', html);
+};
+
+articles.forEach(a => { articlePage(a); if (a.ar) articlePageAr(a); });
+write('site-ar.css', `/* Arabic article overrides */
+:root{--font-head:'Noto Kufi Arabic',sans-serif;--font-body:'Noto Naskh Arabic',serif;--font-serif:'Noto Naskh Arabic',serif}
+body{font-size:1.08rem;line-height:1.95}
+h1,h2,h3,.eyebrow,.mast-nav a,.mast-sub,.burger span,.btn,label,.post small,.crumbs,.byline,.mobile-menu a,footer .links{letter-spacing:0!important;text-transform:none!important;font-weight:400}
+h1,h2{line-height:1.4}
+em{font-style:normal;color:var(--accent)}.light em{color:var(--gold-dark)}
+.prose h2{letter-spacing:0}
+.prose ul,.prose ol{padding-left:0;padding-right:1.4rem}
+.prose blockquote{font-style:normal;font-size:1.4rem;padding-left:0;padding-right:1.5rem;border-left:0;border-right:2px solid var(--accent)}
+.news form{text-align:right}
+`);
 articlePage(preview, true);
 
 const urls = [
   ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.map(s => [`/${s.slug}/`, '0.8']), ['/ziryab-legacy/', '0.8'],
   ['/about/', '0.5'], ['/contact/', '0.4'], ['/editorial-policy/', '0.4'], ['/privacy/', '0.3'],
   ...articles.map(a => [`/magazine/${a.slug}/`, '0.7', false, a.updated || a.date]),
+  ...articles.filter(a => a.ar).map(a => [`/ar/magazine/${a.slug}/`, '0.6', false, a.updated || a.date]),
 ];
 const entry = ([u, p, alt, mod]) => `  <url><loc>${SITE}${u}</loc><lastmod>${mod || TODAY}</lastmod><priority>${p}</priority>${alt
   ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>\n    <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/ar/"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>\n  ` : ''}</url>`;
