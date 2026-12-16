@@ -1,5 +1,19 @@
 {
   "name": "zerieb",
   "compatibility_date": "2026-12-08",
-  "assets": { "directory": "dist" }
+  "assets": {
+    "directory": "dist"
+  },
+  "routes": [
+    {
+      "pattern": "zerieb.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.zerieb.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
 }
