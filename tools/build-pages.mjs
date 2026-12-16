@@ -8,8 +8,9 @@ import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://zerieb.com';
 const EMAIL = 'hello@zerieb.com'; // the mailbox must exist (e.g. Cloudflare Email Routing)
-const MEDIA = 'https://pub-a9fdc0fd5b7e4186bc4106813f0c52bd.r2.dev'; // swap for media.zerieb.com later
+const MEDIA = 'https://media.zerieb.com'; // swap for media.zerieb.com later
 const OG = `${MEDIA}/hero.webp`;
+const BUTTONDOWN = 'YOUR_BUTTONDOWN_USERNAME'; // your Buttondown username
 const TODAY = '2026-12-16';
 
 const SECTIONS = [
@@ -125,7 +126,7 @@ ${footer()}
 const pageHead = (crumb, h1, dek) => `<section class="pagehead"><div class="wrap">${crumb.html}<h1>${h1}</h1>${dek ? `<p class="dek">${dek}</p>` : ''}</div></section>`;
 const newsletterBox = () => `<section class="light" id="letter" style="border-top:1px solid rgba(22,26,23,.1)"><div class="wrap news"><div><h2>The <em>seasonal</em><br>letter</h2><p style="margin-top:1.5rem;opacity:.8">One considered email each season: the edit, the story and what to wear next. Nothing in between.</p></div>
 <!-- Wire action to the chosen newsletter service -->
-<form action="#" method="post"><div><label for="e">Email *</label><input id="e" name="email" type="email" required></div><button class="btn solid" type="submit">Subscribe</button></form></div></section>`;
+<form action="${BUTTONDOWN.startsWith('YOUR_') ? '#' : 'https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN}" method="post"><div><label for="e">Email *</label><input id="e" name="email" type="email" required></div><button class="btn solid" type="submit">Subscribe</button></form></div></section>`;
 
 const card = a => {
   const s = SECTIONS.find(x => x.slug === a.section);
