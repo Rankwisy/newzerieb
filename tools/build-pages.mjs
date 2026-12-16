@@ -11,6 +11,7 @@ const EMAIL = 'hello@zerieb.com'; // the mailbox must exist (e.g. Cloudflare Ema
 const MEDIA = 'https://media.zerieb.com'; // swap for media.zerieb.com later
 const OG = `${MEDIA}/hero.webp`;
 const BUTTONDOWN = 'zerieb'; // your Buttondown username
+const ADDRESS = 'MYPAGES L.L.C., 30 N Gould St Ste N, Sheridan, WY 82801, USA';
 const TODAY = '2026-12-16';
 
 const SECTIONS = [
@@ -82,7 +83,7 @@ const footer = () => `<footer>
   <img src="/brand/lockup-en-light.svg" alt="Zerieb" width="220" height="95" style="margin:0 auto 1rem">
   <p class="links">${SECTIONS.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join('')}</p>
   <p class="links"><a href="/magazine/">Magazine</a><a href="/ziryab-legacy/">Ziryab Legacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy</a></p>
-  <small>© 2026 Zerieb. All rights reserved.</small>
+  <small>© 2026 Zerieb. All rights reserved.<br>Published by ${ADDRESS}</small>
 </footer>`;
 
 const crumbs = items => ({
@@ -285,7 +286,7 @@ textPage('/editorial-policy/', 'Editorial Policy | Zerieb',
 textPage('/privacy/', 'Privacy Policy | Zerieb',
   'How Zerieb handles personal data: newsletter email addresses, messages, hosting and cookies.',
   'Privacy <em>policy</em>', 'What we collect, why, and your rights.', `
-<p>This policy explains how Zerieb ("we", "us") handles personal data on zerieb.com. Contact us at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+<p>This policy explains how Zerieb ("we", "us") handles personal data on zerieb.com. Zerieb is published by ${ADDRESS}, which is the data controller. Contact us at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 <h2>What we collect</h2>
 <ul><li><strong>Newsletter.</strong> If you subscribe to the seasonal letter, we collect your email address so we can send it. You can unsubscribe at any time using the link in each email.</li><li><strong>Messages.</strong> If you write to us, we keep your message and email address to reply and to keep a record.</li><li><strong>Technical data.</strong> The site is delivered by Cloudflare, which processes technical data such as your IP address and browser details to serve and protect the site. Fonts are loaded from Google Fonts, so Google also receives your IP address when a page loads.</li></ul>
 <h2>Analytics and cookies</h2>
