@@ -42,13 +42,7 @@ const write = (rel, content) => {
 const homeCss = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
 const extraCss = `
 /* ===== inner pages ===== */
-html{scroll-padding-top:6rem}
-.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
-@media(min-width:768px){.bar{padding:.9rem 3rem}}
-@media(max-width:600px){.bar{padding:.9rem 1.25rem;gap:.4rem 1.2rem}.bar ul{gap:.2rem 1.1rem}.bar a{font-size:.62rem;letter-spacing:.16em}}
-.bar .logo img{display:block;height:40px;width:auto}
-.bar ul{display:flex;flex-wrap:wrap;gap:.5rem 2rem;list-style:none}
-.bar a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
+body{padding-top:9.5rem}@media(max-width:767px){body{padding-top:4.6rem}}
 .pagehead{padding:5rem 1.5rem 3.5rem}
 @media(min-width:768px){.pagehead{padding:7rem 3rem 4.5rem}}
 .pagehead .dek{max-width:680px;margin-top:1.5rem;opacity:.8;font-size:1.1rem}
@@ -80,7 +74,7 @@ write('site.css', homeCss.trim() + '\n' + extraCss);
 
 // ---------- page shell ----------
 const NAV = [['Magazine', '/magazine/'], ['Ziryab Legacy', '/ziryab-legacy/'], ['About', '/about/'], ['Contact', '/contact/']];
-const header = () => `<header class="bar"><a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="95" height="40"></a><nav aria-label="Main"><ul>${NAV.map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul></nav></header>`;
+const header = () => `<header class="mast" id="mast"><div class="mast-row"><a class="mast-sub" href="/#letter">Subscribe</a><a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="104" height="64"></a><button class="burger" aria-label="Menu" aria-expanded="false"><span>Menu</span><u><i></i><i></i></u></button></div><nav class="mast-nav" aria-label="Main"><ul><li><a href="/fashion/">Fashion</a></li><li><a href="/jewellery/">Jewellery</a></li><li><a href="/beauty/">Beauty</a></li><li><a href="/lifestyle/">Lifestyle</a></li><li><a href="/magazine/">Magazine</a></li><li><a href="/ziryab-legacy/">Ziryab</a></li></ul></nav></header><div class="mobile-menu" id="mobile-menu"><a href="/fashion/">Fashion</a><a href="/jewellery/">Jewellery</a><a href="/beauty/">Beauty</a><a href="/lifestyle/">Lifestyle</a><a href="/magazine/">Magazine</a><a href="/ziryab-legacy/">Ziryab Legacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/#letter">Newsletter</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></div><script>const m=document.getElementById('mast'),b=document.querySelector('.burger'),de=document.documentElement,f=()=>m.classList.toggle('scrolled',scrollY>(m.classList.contains('scrolled')?10:80)),s=o=>{de.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};addEventListener('scroll',f,{passive:true});f();b.onclick=()=>s(!de.classList.contains('menu-open'));document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>s(false))</script>`;
 const footer = () => `<footer>
   <img src="/brand/lockup-en-light.svg" alt="Zerieb" width="220" height="95" style="margin:0 auto 1rem">
   <p class="links">${SECTIONS.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join('')}</p>

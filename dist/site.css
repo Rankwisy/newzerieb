@@ -38,11 +38,20 @@ section,footer{padding:7rem 1.5rem}
 .lattice{background-image:repeating-conic-gradient(from 45deg at 50% 50%,rgba(198,168,98,.10) 0 25%,transparent 0 50%);background-size:56px 56px}
 
 /* NAV */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 3rem;background:var(--bg);border-bottom:1px solid var(--line)}html{scroll-padding-top:6rem}nav.top .logo img{display:block;height:40px;width:auto}
-nav.top .logo{font-family:var(--font-head);letter-spacing:.35em;font-size:.95rem;color:#fff}
-nav.top ul{display:flex;gap:2.5rem;list-style:none}
-nav.top a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#fff}
-.burger{display:none;background:none;border:0;width:32px;height:20px;position:relative;cursor:pointer}
+html{scroll-padding-top:9rem}
+.mast{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.8rem 3rem}
+.mast .logo{justify-self:center}
+.mast .logo img{display:block;height:64px;width:auto;transition:height .35s}
+.mast-sub{justify-self:start;font-family:var(--font-head);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;background:var(--accent);color:var(--bg);padding:.7rem 1.2rem}
+.mast-nav{overflow:hidden;max-height:3.4rem;opacity:1;border-top:1px solid var(--line);transition:max-height .35s,opacity .25s,border-color .35s}
+.mast-nav ul{display:flex;justify-content:center;gap:2.6rem;list-style:none;padding:.95rem 1rem}
+.mast-nav a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ivory)}
+.mast.scrolled .mast-nav{max-height:0;opacity:0;border-top-color:transparent}
+.mast.scrolled .logo img{height:36px}
+.burger{justify-self:end;display:flex;align-items:center;gap:.8rem;background:none;border:0;cursor:pointer;color:var(--ivory)}
+.burger span{font-family:var(--font-head);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase}
+.burger u{position:relative;display:block;width:24px;height:20px}
 .burger i{position:absolute;left:0;right:0;height:1px;background:#fff;transition:.3s}
 .burger i:nth-child(1){top:4px}.burger i:nth-child(2){top:14px}
 .menu-open .burger i:nth-child(1){top:9px;transform:rotate(45deg)}
@@ -51,7 +60,7 @@ nav.top a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;tex
 .menu-open .mobile-menu{opacity:1;visibility:visible}
 .mobile-menu a{font-family:var(--font-head);font-weight:300;font-size:2rem;text-transform:uppercase;letter-spacing:.05em;padding:.8rem 0;border-bottom:1px solid var(--line)}
 .menu-open{overflow:hidden}
-@media(max-width:767px){nav.top{padding:.8rem 1.5rem}nav.top .logo img{height:34px}nav.top ul{display:none}.burger{display:block}}
+@media(max-width:767px){.mast-row{padding:.7rem 1.25rem}.mast .logo img{height:44px}.mast.scrolled .logo img{height:32px}.mast-nav{display:none}.mast-sub{padding:.55rem .8rem;font-size:.62rem;letter-spacing:.18em}.burger span{font-size:.62rem}}
 @media(min-width:768px){.mobile-menu{display:none}}
 
 /* REVEAL */
@@ -128,13 +137,7 @@ footer .links a{margin:0 .8rem}
 footer small{opacity:.5;font-size:.8rem}
 
 /* ===== inner pages ===== */
-html{scroll-padding-top:6rem}
-.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
-@media(min-width:768px){.bar{padding:.9rem 3rem}}
-@media(max-width:600px){.bar{padding:.9rem 1.25rem;gap:.4rem 1.2rem}.bar ul{gap:.2rem 1.1rem}.bar a{font-size:.62rem;letter-spacing:.16em}}
-.bar .logo img{display:block;height:40px;width:auto}
-.bar ul{display:flex;flex-wrap:wrap;gap:.5rem 2rem;list-style:none}
-.bar a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
+body{padding-top:9.5rem}@media(max-width:767px){body{padding-top:4.6rem}}
 .pagehead{padding:5rem 1.5rem 3.5rem}
 @media(min-width:768px){.pagehead{padding:7rem 3rem 4.5rem}}
 .pagehead .dek{max-width:680px;margin-top:1.5rem;opacity:.8;font-size:1.1rem}
