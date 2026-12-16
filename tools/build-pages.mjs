@@ -42,8 +42,10 @@ const write = (rel, content) => {
 const homeCss = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
 const extraCss = `
 /* ===== inner pages ===== */
-.bar{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center;padding:1.4rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
+html{scroll-padding-top:5rem}
+.bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:center;padding:1.4rem 1.5rem;background:var(--bg);border-bottom:1px solid var(--line)}
 @media(min-width:768px){.bar{padding:1.5rem 3rem}}
+@media(max-width:600px){.bar{padding:.9rem 1.25rem;gap:.4rem 1.2rem}.bar ul{gap:.2rem 1.1rem}.bar a{font-size:.62rem;letter-spacing:.16em}}
 .bar .logo{font-family:var(--font-head);letter-spacing:.35em;font-size:.95rem}
 .bar ul{display:flex;flex-wrap:wrap;gap:.5rem 2rem;list-style:none}
 .bar a{font-family:var(--font-head);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase}
