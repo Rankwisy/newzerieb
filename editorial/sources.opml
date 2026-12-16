@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>Zerieb: sources to monitor</title></head>
+  <body>
+    <outline text="Fashion" title="Fashion">
+      <outline type="rss" text="Business of Fashion" xmlUrl="https://www.businessoffashion.com/arc/outboundfeeds/rss/" htmlUrl="https://www.businessoffashion.com"/>
+      <outline type="rss" text="WWD" xmlUrl="https://wwd.com/feed/" htmlUrl="https://wwd.com"/>
+      <outline type="rss" text="The Cut" xmlUrl="https://feeds.feedburner.com/nymag/fashion" htmlUrl="https://www.thecut.com"/>
+      <outline type="rss" text="Fashionista" xmlUrl="https://fashionista.com/.rss/full/" htmlUrl="https://fashionista.com"/>
+      <outline type="rss" text="Dazed" xmlUrl="https://www.dazeddigital.com/rss" htmlUrl="https://www.dazeddigital.com"/>
+    </outline>
+    <outline text="Jewellery" title="Jewellery">
+      <outline type="rss" text="JCK" xmlUrl="https://www.jckonline.com/feed/" htmlUrl="https://www.jckonline.com"/>
+    </outline>
+    <outline text="Beauty" title="Beauty">
+      <outline type="rss" text="Allure" xmlUrl="https://www.allure.com/feed/rss" htmlUrl="https://www.allure.com"/>
+      <outline type="rss" text="Beauty Independent" xmlUrl="https://www.beautyindependent.com/feed/" htmlUrl="https://www.beautyindependent.com"/>
+      <outline type="rss" text="Cosmetics Business" xmlUrl="https://www.cosmeticsbusiness.com/rss" htmlUrl="https://www.cosmeticsbusiness.com"/>
+    </outline>
+    <outline text="Lifestyle" title="Lifestyle">
+      <outline type="rss" text="Monocle" xmlUrl="https://monocle.com/feed/" htmlUrl="https://monocle.com"/>
+      <outline type="rss" text="Wallpaper*" xmlUrl="https://www.wallpaper.com/rss" htmlUrl="https://www.wallpaper.com"/>
+      <outline type="rss" text="Robb Report" xmlUrl="https://robbreport.com/feed/" htmlUrl="https://robbreport.com"/>
+      <outline type="rss" text="FT How To Spend It" xmlUrl="https://www.ft.com/htsi?format=rss" htmlUrl="https://www.ft.com/htsi"/>
+    </outline>
+    <outline text="Middle East" title="Middle East">
+      <outline type="rss" text="Harper's Bazaar Arabia" xmlUrl="https://www.harpersbazaararabia.com/feed" htmlUrl="https://www.harpersbazaararabia.com"/>
+    </outline>
+    <outline text="Unverified (blocked automated checks, may work in your reader)" title="Unverified">
+      <outline type="rss" text="Professional Jeweller" xmlUrl="https://www.professionaljeweller.com/feed/" htmlUrl="https://www.professionaljeweller.com"/>
+      <outline type="rss" text="Rapaport" xmlUrl="https://www.rapaport.com/feed/" htmlUrl="https://www.rapaport.com"/>
+    </outline>
+  </body>
+</opml>
