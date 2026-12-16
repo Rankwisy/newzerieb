@@ -10,7 +10,7 @@ const SITE = 'https://zerieb.com';
 const EMAIL = 'hello@zerieb.com'; // the mailbox must exist (e.g. Cloudflare Email Routing)
 const MEDIA = 'https://media.zerieb.com'; // swap for media.zerieb.com later
 const OG = `${MEDIA}/hero.webp`;
-const BUTTONDOWN = 'YOUR_BUTTONDOWN_USERNAME'; // your Buttondown username
+const BUTTONDOWN = 'zerieb'; // your Buttondown username
 const TODAY = '2026-12-16';
 
 const SECTIONS = [
