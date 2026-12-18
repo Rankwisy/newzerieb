@@ -139,6 +139,44 @@ footer .why{max-width:520px;margin:0 auto 2rem;font-family:var(--font-serif);fon
 footer .links{font-family:var(--font-head);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;margin-bottom:2rem}
 footer .links a{margin:0 .8rem}
 footer small{opacity:.5;font-size:.8rem}
+/*GEN-CSS*/
+/* ===== menu (generated, tools/menu-data.mjs) ===== */
+.mast-nav ul{gap:clamp(1rem,2.2vw,2.4rem);flex-wrap:wrap}
+.mast-nav li>a{display:inline-block}
+.mast-nav li.open>a{color:var(--accent)}
+.mast-panels{position:absolute;left:0;right:0;top:100%}
+.panel{display:none;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 3rem 1.8rem}
+.panel.open{display:block}
+.panel ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 2.4rem;list-style:none}
+.panel a{font-size:.95rem;opacity:.85;transition:color .2s,opacity .2s}
+.panel a:hover{color:var(--accent);opacity:1}
+.panel .all a{color:var(--accent);font-family:var(--font-head);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:1100px){.mast-nav a{letter-spacing:.14em;font-size:.66rem}}
+@media(max-width:767px){.mast-panels{display:none}}
+.mobile-menu{justify-content:flex-start;overflow-y:auto;padding:7rem 1.5rem 3rem}
+.mm-sec{border-bottom:1px solid var(--line);padding:1rem 0}
+.mobile-menu .mm-top{display:block;font-size:1.45rem;border:0;padding:0 0 .5rem}
+.mm-subs,.mm-util{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+.mobile-menu .mm-subs a,.mobile-menu .mm-util a{font-family:var(--font-body);font-weight:400;font-size:.88rem;text-transform:none;letter-spacing:0;padding:0;border:0;opacity:.75}
+.mm-util{padding-top:1.4rem}
+.subnav{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:2rem 0 0;font-family:var(--font-head);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.subnav a{opacity:.7;border-bottom:1px solid transparent}.subnav a:hover,.subnav a.on{opacity:1;border-bottom-color:currentColor}
+[dir=rtl] .mast-nav a,[dir=rtl] .panel a,[dir=rtl] .mm-top,[dir=rtl] .subnav,[dir=rtl] .panel .all a{letter-spacing:0!important;text-transform:none!important}
+
+/* ===== magazine home (generated) ===== */
+.lead-story{padding:9.5rem 0 4.5rem}@media(max-width:767px){.lead-story{padding:5.8rem 0 3rem}}
+.lead-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.lead-grid{grid-template-columns:1.15fr 1fr;gap:5rem}}
+.lead-img{display:block;aspect-ratio:4/5;max-height:80vh;width:100%;background-size:cover;background-position:center}
+.lead-copy h1{font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.12;margin:.8rem 0 1.4rem}
+.lead-dek{font-family:var(--font-serif);font-style:italic;font-size:1.25rem;line-height:1.5;opacity:.85;margin-bottom:2rem;max-width:520px}
+.posts.latest{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media(min-width:1100px){.houses{grid-template-columns:repeat(5,1fr)}}
+.about-name .lead{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35}
+.about-name .links2{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.6rem}
+[dir=rtl] .lead-dek,[dir=rtl] .about-name .lead{font-style:normal}
+[dir=rtl] .lead-copy h1{line-height:1.4}
+/*/GEN-CSS*/
 
 /* ===== archive ===== */
 .arch-hero{padding:6rem 0 5rem;background-size:cover;background-position:center}

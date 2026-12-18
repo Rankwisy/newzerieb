@@ -167,117 +167,69 @@ footer .why{max-width:520px;margin:0 auto 2rem;font-family:var(--font-serif);fon
 footer .links{font-family:var(--font-head);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.6;margin-bottom:2rem}
 footer .links a{margin:0 .8rem}
 footer small{opacity:.5;font-size:.8rem}
+/*GEN-CSS*/
+/* ===== menu (generated, tools/menu-data.mjs) ===== */
+.mast-nav ul{gap:clamp(1rem,2.2vw,2.4rem);flex-wrap:wrap}
+.mast-nav li>a{display:inline-block}
+.mast-nav li.open>a{color:var(--accent)}
+.mast-panels{position:absolute;left:0;right:0;top:100%}
+.panel{display:none;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 3rem 1.8rem}
+.panel.open{display:block}
+.panel ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 2.4rem;list-style:none}
+.panel a{font-size:.95rem;opacity:.85;transition:color .2s,opacity .2s}
+.panel a:hover{color:var(--accent);opacity:1}
+.panel .all a{color:var(--accent);font-family:var(--font-head);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:1100px){.mast-nav a{letter-spacing:.14em;font-size:.66rem}}
+@media(max-width:767px){.mast-panels{display:none}}
+.mobile-menu{justify-content:flex-start;overflow-y:auto;padding:7rem 1.5rem 3rem}
+.mm-sec{border-bottom:1px solid var(--line);padding:1rem 0}
+.mobile-menu .mm-top{display:block;font-size:1.45rem;border:0;padding:0 0 .5rem}
+.mm-subs,.mm-util{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+.mobile-menu .mm-subs a,.mobile-menu .mm-util a{font-family:var(--font-body);font-weight:400;font-size:.88rem;text-transform:none;letter-spacing:0;padding:0;border:0;opacity:.75}
+.mm-util{padding-top:1.4rem}
+.subnav{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:2rem 0 0;font-family:var(--font-head);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.subnav a{opacity:.7;border-bottom:1px solid transparent}.subnav a:hover,.subnav a.on{opacity:1;border-bottom-color:currentColor}
+[dir=rtl] .mast-nav a,[dir=rtl] .panel a,[dir=rtl] .mm-top,[dir=rtl] .subnav,[dir=rtl] .panel .all a{letter-spacing:0!important;text-transform:none!important}
+
+/* ===== magazine home (generated) ===== */
+.lead-story{padding:9.5rem 0 4.5rem}@media(max-width:767px){.lead-story{padding:5.8rem 0 3rem}}
+.lead-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.lead-grid{grid-template-columns:1.15fr 1fr;gap:5rem}}
+.lead-img{display:block;aspect-ratio:4/5;max-height:80vh;width:100%;background-size:cover;background-position:center}
+.lead-copy h1{font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.12;margin:.8rem 0 1.4rem}
+.lead-dek{font-family:var(--font-serif);font-style:italic;font-size:1.25rem;line-height:1.5;opacity:.85;margin-bottom:2rem;max-width:520px}
+.posts.latest{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media(min-width:1100px){.houses{grid-template-columns:repeat(5,1fr)}}
+.about-name .lead{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35}
+.about-name .links2{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.6rem}
+[dir=rtl] .lead-dek,[dir=rtl] .about-name .lead{font-style:normal}
+[dir=rtl] .lead-copy h1{line-height:1.4}
+/*/GEN-CSS*/
 </style>
 </head>
 <body>
 
-<header class="mast" id="mast">
-  <div class="mast-row">
-    <a class="mast-sub" href="/#letter">Subscribe</a>
-    <a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="104" height="64"></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><span>Menu</span><u><i></i><i></i></u></button>
-  </div>
-  <nav class="mast-nav" aria-label="Main"><ul><li><a href="/fashion/">Fashion</a></li><li><a href="/jewellery/">Jewellery</a></li><li><a href="/beauty/">Beauty</a></li><li><a href="/lifestyle/">Lifestyle</a></li><li><a href="/magazine/">Magazine</a></li><li><a href="/ziryab-legacy/">Ziryab</a></li></ul></nav>
-</header>
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#houses">The Houses</a>
-  <a href="/magazine/">Magazine</a>
-  <a href="#legend">Ziryab</a>
-  <a href="#journal">Journal</a>
-  <a href="#edit">The Edit</a>
-  <a href="#letter">Newsletter</a>
-  <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
-</div>
+<!--MENU--><header class="mast" id="mast"><div class="mast-row"><a class="mast-sub" href="/#letter">Subscribe</a><a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="104" height="64"></a><button class="burger" aria-label="Menu" aria-expanded="false"><span>Menu</span><u><i></i><i></i></u></button></div><nav class="mast-nav" aria-label="Main"><ul><li data-p="0"><a href="/fashion/">Fashion</a></li><li data-p="1"><a href="/jewellery/">Jewellery</a></li><li data-p="2"><a href="/beauty/">Beauty</a></li><li data-p="3"><a href="/lifestyle/">Lifestyle</a></li><li data-p="4"><a href="/culture/">Culture</a></li><li data-p="5"><a href="/fashion-history/">History & Style</a></li><li data-p="6"><a href="/magazine/">Magazine</a></li></ul></nav><div class="mast-panels"><div class="panel" id="panel-0"><ul><li><a href="/fashion/designers/">Designers</a></li><li><a href="/fashion/trends/">Trends</a></li><li><a href="/fashion/style-icons/">Style Icons</a></li><li><a href="/fashion/fashion-capitals/">Fashion Capitals</a></li><li><a href="/fashion/sustainability/">Sustainability</a></li><li class="all"><a href="/fashion/">All Fashion</a></li></ul></div><div class="panel" id="panel-1"><ul><li><a href="/jewellery/high-jewellery/">High Jewellery</a></li><li><a href="/jewellery/watches/">Watches</a></li><li><a href="/jewellery/gemstones/">Gemstones</a></li><li><a href="/jewellery/heritage-houses/">Heritage Houses</a></li><li><a href="/jewellery/collecting/">Collecting</a></li><li class="all"><a href="/jewellery/">All Jewellery</a></li></ul></div><div class="panel" id="panel-2"><ul><li><a href="/beauty/skin/">Skin</a></li><li><a href="/beauty/fragrance/">Fragrance</a></li><li><a href="/beauty/hair/">Hair</a></li><li><a href="/beauty/makeup/">Makeup</a></li><li><a href="/beauty/wellness/">Wellness</a></li><li class="all"><a href="/beauty/">All Beauty</a></li></ul></div><div class="panel" id="panel-3"><ul><li><a href="/lifestyle/homes-interiors/">Homes & Interiors</a></li><li><a href="/lifestyle/travel/">Travel</a></li><li><a href="/lifestyle/food-table/">Food & Table</a></li><li><a href="/lifestyle/hotels/">Hotels</a></li><li><a href="/lifestyle/entertaining/">Entertaining</a></li><li class="all"><a href="/lifestyle/">All Lifestyle</a></li></ul></div><div class="panel" id="panel-4"><ul><li><a href="/culture/arts/">Arts</a></li><li><a href="/culture/design/">Design</a></li><li><a href="/culture/books/">Books</a></li><li><a href="/culture/music/">Music</a></li><li><a href="/culture/opinion/">Opinion</a></li><li class="all"><a href="/culture/">All Culture</a></li></ul></div><div class="panel" id="panel-5"><ul><li><a href="/fashion-history/#origins">Origins</a></li><li><a href="/fashion-history/#capitals">Capitals</a></li><li><a href="/fashion-history/#luxury">Luxury</a></li><li><a href="/fashion-history/#icons">Icons</a></li><li><a href="/fashion-history/#ages">Through the Ages</a></li><li><a href="/fashion-history/#timeline">Timeline</a></li><li class="all"><a href="/fashion-history/">All History & Style</a></li></ul></div><div class="panel" id="panel-6"><ul><li><a href="/magazine/">All stories</a></li><li><a href="/#letter">Newsletter</a></li><li><a href="/fashion-history/">Archive</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div></div></header><div class="mobile-menu" id="mobile-menu"><div class="mm-sec"><a class="mm-top" href="/fashion/">Fashion</a><div class="mm-subs"><a href="/fashion/designers/">Designers</a><a href="/fashion/trends/">Trends</a><a href="/fashion/style-icons/">Style Icons</a><a href="/fashion/fashion-capitals/">Fashion Capitals</a><a href="/fashion/sustainability/">Sustainability</a></div></div><div class="mm-sec"><a class="mm-top" href="/jewellery/">Jewellery</a><div class="mm-subs"><a href="/jewellery/high-jewellery/">High Jewellery</a><a href="/jewellery/watches/">Watches</a><a href="/jewellery/gemstones/">Gemstones</a><a href="/jewellery/heritage-houses/">Heritage Houses</a><a href="/jewellery/collecting/">Collecting</a></div></div><div class="mm-sec"><a class="mm-top" href="/beauty/">Beauty</a><div class="mm-subs"><a href="/beauty/skin/">Skin</a><a href="/beauty/fragrance/">Fragrance</a><a href="/beauty/hair/">Hair</a><a href="/beauty/makeup/">Makeup</a><a href="/beauty/wellness/">Wellness</a></div></div><div class="mm-sec"><a class="mm-top" href="/lifestyle/">Lifestyle</a><div class="mm-subs"><a href="/lifestyle/homes-interiors/">Homes & Interiors</a><a href="/lifestyle/travel/">Travel</a><a href="/lifestyle/food-table/">Food & Table</a><a href="/lifestyle/hotels/">Hotels</a><a href="/lifestyle/entertaining/">Entertaining</a></div></div><div class="mm-sec"><a class="mm-top" href="/culture/">Culture</a><div class="mm-subs"><a href="/culture/arts/">Arts</a><a href="/culture/design/">Design</a><a href="/culture/books/">Books</a><a href="/culture/music/">Music</a><a href="/culture/opinion/">Opinion</a></div></div><div class="mm-sec"><a class="mm-top" href="/fashion-history/">History & Style</a><div class="mm-subs"><a href="/fashion-history/#origins">Origins</a><a href="/fashion-history/#capitals">Capitals</a><a href="/fashion-history/#luxury">Luxury</a><a href="/fashion-history/#icons">Icons</a><a href="/fashion-history/#ages">Through the Ages</a><a href="/fashion-history/#timeline">Timeline</a></div></div><div class="mm-sec"><a class="mm-top" href="/magazine/">Magazine</a><div class="mm-subs"><a href="/magazine/">All stories</a><a href="/#letter">Newsletter</a><a href="/fashion-history/">Archive</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></div><div class="mm-util"><a href="/#letter">Newsletter</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/ziryab-legacy/">The name Zerieb</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></div></div><script>(()=>{const m=document.getElementById('mast'),b=document.querySelector('.burger'),de=document.documentElement,lis=[...m.querySelectorAll('.mast-nav li[data-p]')],ps=[...m.querySelectorAll('.panel')];
+const close=()=>{lis.forEach(l=>l.classList.remove('open'));ps.forEach(p=>p.classList.remove('open'))},open=i=>{close();lis[i].classList.add('open');ps[i].classList.add('open')},
+f=()=>{const y=scrollY>(m.classList.contains('scrolled')?10:80);m.classList.toggle('scrolled',y);if(y)close()},
+s=o=>{de.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);close()};
+addEventListener('scroll',f,{passive:true});f();b.onclick=()=>s(!de.classList.contains('menu-open'));
+document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>s(false));
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>open(i));l.addEventListener('focusin',()=>open(i))});
+m.addEventListener('mouseleave',close);m.querySelector('.mast-row').addEventListener('mouseenter',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();s(false)}})})()</script><!--/MENU-->
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">— Fashion · Jewellery · Beauty · Lifestyle</span>
-    <h1>The art of<br><em>living</em> well,<br>since Córdoba</h1>
-    <p class="badge">A house of taste · Inspired by Ziryab, 9th century</p>
-    <a href="#houses" class="btn">Enter the houses →</a>
-  </div>
-</section>
+<!--HOME-->
+<section class="lead-story"><div class="wrap lead-grid"><a class="lead-img" href="/magazine/the-great-fashion-capitals/" style="background-image:url(https://media.zerieb.com/journal-seasons.webp)" role="img" aria-label="A model in a structured emerald wool coat before an ornate Moorish arch"></a><div class="lead-copy"><span class="eyebrow">— Fashion</span><h1><a href="/magazine/the-great-fashion-capitals/">The Great Fashion Capitals: From Florence and Paris to Milan and Beyond</a></h1><p class="lead-dek">How a few cities became centres of fashion, craftsmanship and luxury, and why each rose through institutions and people, not by accident.</p><a class="btn" href="/magazine/the-great-fashion-capitals/">Read the story →</a></div></div></section>
 
-<!-- FOUR HOUSES -->
-<section class="light" id="houses">
-  <div class="wrap">
-    <span class="eyebrow">— The Four Houses</span>
-    <h2>Four ways to<br><em>dress</em> a life</h2>
-    <div class="houses">
-      <a class="house" href="/fashion/"><div class="ph g1" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/wardrobe.webp);background-size:cover;background-position:center"><span>The Wardrobe</span></div><small>Fashion</small><p>Seasonal dressing, tailoring and the quiet rules of getting dressed well.</p></a>
-      <a class="house" href="/jewellery/"><div class="ph g2" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/treasury.webp);background-size:cover;background-position:center"><span>The Treasury</span></div><small>Jewellery</small><p>Gold, stones and heirloom craft, from the souk to the maison.</p></a>
-      <a class="house" href="/beauty/"><div class="ph g3" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/atelier.webp);background-size:cover;background-position:center"><span>The Atelier</span></div><small>Beauty</small><p>Scent, skin and hair: rituals worth keeping.</p></a>
-      <a class="house" href="/lifestyle/"><div class="ph g4" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/salon.webp);background-size:cover;background-position:center"><span>The Salon</span></div><small>Lifestyle</small><p>Table, music, travel and the home, composed with restraint.</p></a>
-    </div>
-  </div>
-</section>
+<section class="light" id="latest"><div class="wrap"><span class="eyebrow">— Latest</span><h2>New in the <em>magazine</em></h2><div class="posts latest"><a class="post" href="/magazine/ziryab-and-the-art-of-elegance/"><div class="ph g1" style="background:url(https://media.zerieb.com/wardrobe.webp) center/cover" role="img" aria-label="Folded garments in ivory and green wool beside a patterned screen"></div><small>Fashion</small><h3>Ziryab and the Art of Elegance: How Córdoba Influenced the History of Style</h3><p>A musician from Baghdad is said to have changed how a ninth-century court dressed, groomed and dined. What the record supports, what later accounts added, and what is worth keeping.</p></a><a class="post" href="/magazine/the-new-geography-of-luxury/"><div class="ph g4" style="background:url(https://media.zerieb.com/treasury.webp) center/cover" role="img" aria-label="A gold and emerald necklace laid on dark green velvet"></div><small>Lifestyle</small><h3>The New Geography of Luxury: Dubai, Monaco, Riyadh and Marbella</h3><p>Four destinations, four ways to build a luxury reputation: a casino concession, a hotel, a shopping festival and a national strategy.</p></a><a class="post" href="/magazine/the-ziryab-table/"><div class="ph g4" style="background:url(https://media.zerieb.com/salon.webp) center/cover" role="img" aria-label="A candlelit table of fruit, glasses and a lute in a Moorish interior"></div><small>Lifestyle</small><h3>The Ziryab table: why the order of a meal still matters</h3><p>Tradition credits a ninth-century musician with soup, main and dessert, a leather cloth and a glass in place of metal. What do the sources actually say, and what can a modern table borrow?</p></a><a class="post" href="/magazine/gulf-interiors-andalusian-courtyards/"><div class="ph g4" style="background:url(https://media.zerieb.com/hero.webp) center/cover" role="img" aria-label="A woman in a pale robe walking through an arched, tiled courtyard with a fountain"></div><small>Lifestyle</small><h3>Courtyards, light and water: Gulf interiors and their Andalusian cousins</h3><p>Two regions, one answer to heat, privacy and hospitality: a house that turns inward around a courtyard. What the old Gulf house and the Córdoba patio share, and how to bring it home.</p></a></div></div></section>
 
-<!-- LEGEND -->
-<section id="legend">
-  <div class="wrap intro">
-    <div>
-      <span class="eyebrow">— The Legend</span>
-      <p class="lead">In ninth-century Córdoba, a musician from Baghdad taught a court how to dress, dine and adorn itself.</p>
-    </div>
-    <div>
-      <h2 style="font-size:1.4rem;letter-spacing:.04em;margin-bottom:1.5rem">Ziryab did not follow fashion. He set the seasons.</h2>
-      <p>Born in Baghdad and settled in Andalusia, Ziryab is traditionally credited with a wardrobe that changed with the weather, new ways of cutting hair, fragrance and grooming, and a dinner served in courses on fine glass.</p>
-      <p style="margin-top:1rem">Zerieb carries that spirit forward: taste as a discipline, beauty as a daily practice, and luxury as something quietly considered.</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="cols three">
-      <div class="stat reveal"><b>789</b><span>Born in Baghdad</span><p>A pupil of the court's finest musicians, and a rival to his own master.</p></div>
-      <div class="stat reveal"><b>822</b><span>Arrives in Córdoba</span><p>Welcomed by Emir Abd al-Rahman II, he becomes the court's arbiter of style.</p></div>
-      <div class="stat reveal"><b>4</b><span>Houses of taste</span><p>Fashion, jewellery, beauty and lifestyle: the world he shaped, edited for today.</p></div>
-    </div>
-  </div>
-</section>
+<section class="archive-home" id="archive"><div class="wrap archive-grid"><div class="archive-img" role="img" aria-label="A model in a structured emerald wool coat before an ornate Moorish arch" style="background-image:url(https://media.zerieb.com/journal-seasons.webp)"></div><div class="archive-copy"><span class="eyebrow">— The Zerieb Archive</span><h2>Fashion History <em>&amp; Style</em></h2><p class="archive-tag">The Evolution of Elegance</p><p class="lead">From the refined cultural world of medieval Córdoba to the fashion capitals and luxury destinations of today, discover the people, places and movements that shaped the way the world dresses, lives and defines elegance.</p><div class="archive-posts"><a class="post" href="/magazine/ziryab-and-the-art-of-elegance/"><small>From the archive</small><h3>Ziryab and the Art of Elegance: How Córdoba Influenced the History of Style</h3><p>A musician from Baghdad is said to have changed how a ninth-century court dressed, groomed and dined. What the record supports, what later accounts added, and what is worth keeping.</p></a><a class="post" href="/magazine/the-great-fashion-capitals/"><small>From the archive</small><h3>The Great Fashion Capitals: From Florence and Paris to Milan and Beyond</h3><p>How a few cities became centres of fashion, craftsmanship and luxury, and why each rose through institutions and people, not by accident.</p></a><a class="post" href="/magazine/the-new-geography-of-luxury/"><small>From the archive</small><h3>The New Geography of Luxury: Dubai, Monaco, Riyadh and Marbella</h3><p>Four destinations, four ways to build a luxury reputation: a casino concession, a hotel, a shopping festival and a national strategy.</p></a><a class="post" href="/magazine/the-ziryab-table/"><small>From the archive</small><h3>The Ziryab table: why the order of a meal still matters</h3><p>Tradition credits a ninth-century musician with soup, main and dessert, a leather cloth and a glass in place of metal. What do the sources actually say, and what can a modern table borrow?</p></a></div><a href="/fashion-history/" class="btn">Explore Fashion History &amp; Style →</a></div></div></section>
 
-<!-- JOURNAL -->
-<section class="archive-home" id="archive">
-  <div class="wrap archive-grid">
-    <div class="archive-img" role="img" aria-label="A model in a structured emerald wool coat before an ornate Moorish arch" style="background-image:url(https://media.zerieb.com/journal-seasons.webp)"></div>
-    <div class="archive-copy">
-      <span class="eyebrow">— The Zerieb Archive</span>
-      <h2>Fashion History <em>&amp; Style</em></h2>
-      <p class="archive-tag">The Evolution of Elegance</p>
-      <p class="lead">From the refined cultural world of medieval Córdoba to the fashion capitals and luxury destinations of today, discover the people, places and movements that shaped the way the world dresses, lives and defines elegance.</p>
-      <div class="archive-posts"><a class="post" href="/magazine/ziryab-and-the-art-of-elegance/"><small>From the archive</small><h3>Ziryab and the Art of Elegance: How Córdoba Influenced the History of Style</h3><p>A musician from Baghdad is said to have changed how a ninth-century court dressed, groomed and dined. What the record supports, what later accounts added, and what is worth keeping.</p></a><a class="post" href="/magazine/the-great-fashion-capitals/"><small>From the archive</small><h3>The Great Fashion Capitals: From Florence and Paris to Milan and Beyond</h3><p>How a few cities became centres of fashion, craftsmanship and luxury, and why each rose through institutions and people, not by accident.</p></a><a class="post" href="/magazine/the-new-geography-of-luxury/"><small>From the archive</small><h3>The New Geography of Luxury: Dubai, Monaco, Riyadh and Marbella</h3><p>Four destinations, four ways to build a luxury reputation: a casino concession, a hotel, a shopping festival and a national strategy.</p></a></div>
-      <a href="/fashion-history/" class="btn">Explore Fashion History &amp; Style →</a>
-    </div>
-  </div>
-</section>
+<section class="light" id="houses"><div class="wrap"><span class="eyebrow">— The Houses</span><h2>Five ways to <em>read</em> taste</h2><div class="houses"><a class="house" href="/fashion/"><div class="ph g1" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/wardrobe.webp);background-size:cover;background-position:center"><span>The Wardrobe</span></div><small>Fashion</small><p>Seasonal dressing, tailoring and the quiet rules of getting dressed well.</p></a><a class="house" href="/jewellery/"><div class="ph g2" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/treasury.webp);background-size:cover;background-position:center"><span>The Treasury</span></div><small>Jewellery</small><p>Gold, stones and heirloom craft, from the souk to the maison.</p></a><a class="house" href="/beauty/"><div class="ph g3" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/atelier.webp);background-size:cover;background-position:center"><span>The Atelier</span></div><small>Beauty</small><p>Scent, skin and hair: rituals worth keeping.</p></a><a class="house" href="/lifestyle/"><div class="ph g4" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/salon.webp);background-size:cover;background-position:center"><span>The Salon</span></div><small>Lifestyle</small><p>Table, music, travel and the home, composed with restraint.</p></a><a class="house" href="/culture/"><div class="ph g2" style="background-image:linear-gradient(transparent 55%,rgba(11,31,23,.8)),url(https://media.zerieb.com/journal-gold.webp);background-size:cover;background-position:center"><span>The Gallery</span></div><small>Culture</small><p>Art, design, books and music, read through the lens of taste.</p></a></div></div></section>
 
-<section class="light" id="journal">
-  <div class="wrap">
-    <span class="eyebrow">— The Journal</span>
-    <h2>Stories worth<br><em>reading</em> slowly</h2>
-    <div class="posts two">
-      <a class="post" href="/magazine/the-ziryab-table/"><div class="ph g4" style="background:url(https://media.zerieb.com/salon.webp) center/cover" role="img" aria-label="A candlelit table of fruit, glasses and a lute in a Moorish interior"></div><small>Lifestyle</small><h3>The Ziryab table: why the order of a meal still matters</h3><p>Tradition credits a ninth-century musician with soup, main and dessert, a leather cloth and a glass in place of metal. What do the sources actually say, and what can a modern table borrow?</p></a>
-      <a class="post" href="/magazine/gulf-interiors-andalusian-courtyards/"><div class="ph g1" style="background:url(https://media.zerieb.com/hero.webp) center/cover" role="img" aria-label="A woman in a pale robe walking through an arched, tiled courtyard with a fountain"></div><small>Lifestyle</small><h3>Courtyards, light and water: Gulf interiors and their Andalusian cousins</h3><p>Two regions, one answer to heat, privacy and hospitality: a house that turns inward around a courtyard. What the old Gulf house and the Córdoba patio share, and how to bring it home.</p></a>
-    </div>
-  </div>
-</section>
-
-<!-- THE EDIT -->
-<section id="edit">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">— The Edit</span>
-      <h2>Chosen <em>pieces</em>, never crowded</h2>
-      <p>A short list of what we would wear, wear on the skin and bring home. Each season, one considered edit.</p>
-    </div>
-    <div class="edit">
-      <div class="item"><div class="ph lattice"></div><small>Fashion</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
-      <div class="item"><div class="ph lattice"></div><small>Jewellery</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
-      <div class="item"><div class="ph lattice"></div><small>Beauty</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
-      <div class="item"><div class="ph lattice"></div><small>Lifestyle</small><h3>Product name</h3><a href="#" class="btn" rel="sponsored noopener">View piece →</a></div>
-    </div>
-    <p class="note">Some links may earn Zerieb a commission, at no cost to you.</p>
-  </div>
-</section>
+<section class="about-name" id="name"><div class="wrap intro"><div><span class="eyebrow">— About the name</span><p class="lead">Zerieb takes its name from Ziryab, the Baghdad-born musician traditionally credited with changing how Córdoba dressed, groomed and dined.</p></div><div><p>We borrow his name, not his biography. Zerieb is a magazine about taste, and the history behind the name is told, carefully, in The Ziryab Legacy.</p><p class="links2"><a href="/ziryab-legacy/" class="btn">The Ziryab Legacy →</a></p></div></div></section>
+<!--/HOME-->
 
 <!-- NEWSLETTER -->
 <section class="light" id="letter" style="border-top:1px solid rgba(22,26,23,.1)">
@@ -301,13 +253,7 @@ footer small{opacity:.5;font-size:.8rem}
 </footer>
 
 <script>
-const mast=document.getElementById('mast');
-const onScroll=()=>mast.classList.toggle('scrolled',scrollY>(mast.classList.contains('scrolled')?10:80));
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-const b=document.querySelector('.burger'),de=document.documentElement;
-const setMenu=o=>{de.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};
-b.onclick=()=>setMenu(!de.classList.contains('menu-open'));
-document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>setMenu(false));
+const de=document.documentElement;
 document.querySelectorAll('.eyebrow,section h2,.head p,.lead,.intro p,.house,.post,.item,.news>div,form,footer>*').forEach(el=>{
   el.classList.add('reveal');
   el.style.setProperty('--d',(el.parentElement.querySelectorAll(':scope>.reveal').length%4)*.12+'s');

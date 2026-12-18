@@ -1,6 +1,8 @@
 // Builds the inner pages (magazine, categories, legacy, policy pages, articles), site.css, sitemap.xml and robots.txt.
 // Usage (from the repo root): node tools/build-pages.mjs
 // Add stories by editing tools/articles.json, then re-run. No dependencies.
+import './build-home.mjs';
+import { SECTIONS, SUBS, menuBlock } from './menu-data.mjs';
 import { INTRO, CATEGORIES, PERIODS, TIMELINE, SOURCES } from './archive-data.mjs';
 import fs from 'fs';
 import path from 'path';
@@ -15,20 +17,6 @@ const BUTTONDOWN = 'zerieb'; // your Buttondown username
 const ADDRESS = 'MYPAGES L.L.C., 30 N Gould St Ste N, Sheridan, WY 82801, USA';
 const TODAY = '2026-12-16';
 
-const SECTIONS = [
-  { slug: 'fashion', name: 'Fashion', house: 'The Wardrobe', img: 'wardrobe', g: 'g1',
-    intro: 'Seasonal dressing, tailoring and the quiet rules of getting dressed well.',
-    desc: 'Fashion stories from Zerieb: seasonal dressing, tailoring and quiet luxury, in the spirit of Ziryab.' },
-  { slug: 'jewellery', name: 'Jewellery', house: 'The Treasury', img: 'treasury', g: 'g2',
-    intro: 'Gold, stones and heirloom craft, from the souk to the maison.',
-    desc: 'Jewellery stories from Zerieb: Andalusian gold, filigree and heirloom craft.' },
-  { slug: 'beauty', name: 'Beauty', house: 'The Atelier', img: 'atelier', g: 'g3',
-    intro: 'Scent, skin and hair: rituals worth keeping.',
-    desc: 'Beauty stories from Zerieb: fragrance, grooming and the rituals worth keeping.' },
-  { slug: 'lifestyle', name: 'Lifestyle', house: 'The Salon', img: 'salon', g: 'g4',
-    intro: 'Table, music, travel and the home, composed with restraint.',
-    desc: 'Lifestyle stories from Zerieb: food, music, travel, design and the home.' },
-];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmtDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -92,7 +80,7 @@ write('site.css', homeCss.trim() + '\n' + extraCss);
 
 // ---------- page shell ----------
 const NAV = [['Magazine', '/magazine/'], ['Ziryab Legacy', '/ziryab-legacy/'], ['About', '/about/'], ['Contact', '/contact/']];
-const header = () => `<header class="mast" id="mast"><div class="mast-row"><a class="mast-sub" href="/#letter">Subscribe</a><a href="/" class="logo" aria-label="Zerieb home"><img src="/brand/lockup-en-light-tight.svg" alt="Zerieb" width="104" height="64"></a><button class="burger" aria-label="Menu" aria-expanded="false"><span>Menu</span><u><i></i><i></i></u></button></div><nav class="mast-nav" aria-label="Main"><ul><li><a href="/fashion/">Fashion</a></li><li><a href="/jewellery/">Jewellery</a></li><li><a href="/beauty/">Beauty</a></li><li><a href="/lifestyle/">Lifestyle</a></li><li><a href="/magazine/">Magazine</a></li><li><a href="/ziryab-legacy/">Ziryab</a></li></ul></nav></header><div class="mobile-menu" id="mobile-menu"><a href="/fashion/">Fashion</a><a href="/jewellery/">Jewellery</a><a href="/beauty/">Beauty</a><a href="/lifestyle/">Lifestyle</a><a href="/magazine/">Magazine</a><a href="/ziryab-legacy/">Ziryab Legacy</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/#letter">Newsletter</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></div><script>const m=document.getElementById('mast'),b=document.querySelector('.burger'),de=document.documentElement,f=()=>m.classList.toggle('scrolled',scrollY>(m.classList.contains('scrolled')?10:80)),s=o=>{de.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)};addEventListener('scroll',f,{passive:true});f();b.onclick=()=>s(!de.classList.contains('menu-open'));document.querySelectorAll('#mobile-menu a').forEach(a=>a.onclick=()=>s(false))</script>`;
+const header = () => menuBlock('en');
 const footer = () => `<footer>
   <img src="/brand/lockup-en-light.svg" alt="Zerieb" width="220" height="95" style="margin:0 auto 1rem">
   <p class="links">${SECTIONS.map(s => `<a href="/${s.slug}/">${s.name}</a>`).join('')}</p>
@@ -213,22 +201,35 @@ write('magazine/index.html', shell({
   desc: 'All Zerieb stories: fashion, jewellery, beauty and lifestyle, edited with restraint and inspired by Ziryab.',
   extraLd: [magC.ld, ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'The Magazine', url: `${SITE}/magazine/`, isPartOf: { '@type': 'WebSite', name: 'Zerieb', url: SITE + '/' } })],
   body: `${pageHead(magC, 'The <em>Magazine</em>', 'Stories on fashion, jewellery, beauty and lifestyle, written slowly and sourced carefully.')}
-<section class="light"><div class="wrap"><span class="eyebrow">— The Four Houses</span><h2>Choose a <em>house</em></h2>${houseTiles}
+<section class="light"><div class="wrap"><span class="eyebrow">— The Houses</span><h2>Choose a <em>house</em></h2>${houseTiles}
 <h2 style="margin-top:5rem">Latest <em>stories</em></h2>${storyList(articles)}</div></section>
 <section><div class="wrap intro"><div><span class="eyebrow">— The Ziryab Legacy</span><p class="lead">A recurring series on Ziryab, cultural exchange and al-Andalus.</p></div><div><p>Five stories connect Zerieb's inspiration to well-researched history, separating what the evidence shows from what later retellings added.</p><p class="cta"><a href="/ziryab-legacy/" class="btn">Read about the series →</a></p></div></div></section>
 ${newsletterBox()}`,
 }));
 
 SECTIONS.forEach(s => {
-  const c = crumbs([['Home', '/'], ['Magazine', '/magazine/'], [s.name, `/${s.slug}/`]]);
+  const list = articles.filter(a => a.section === s.slug);
+  const chips = `<p class="subnav">${SUBS[s.slug].map(([k, en]) => `<a href="/${s.slug}/${k}/">${en}</a>`).join('')}</p>`;
+  const c = crumbs([['Home', '/'], [s.name, `/${s.slug}/`]]);
   write(`${s.slug}/index.html`, shell({
-    url: `/${s.slug}/`, title: `${s.name}: ${s.house} | Zerieb`, desc: s.desc,
+    url: `/${s.slug}/`, title: `${s.name}: ${s.house} | Zerieb`, desc: s.desc, noindex: !list.length,
     extraLd: [c.ld, ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.desc, url: `${SITE}/${s.slug}/`, isPartOf: { '@type': 'WebSite', name: 'Zerieb', url: SITE + '/' } })],
     body: `${pageHead(c, `${s.name}:<br><em>${s.house}</em>`, s.intro)}
-<section class="light"><div class="wrap">${storyList(articles.filter(a => a.section === s.slug))}
+<section class="light"><div class="wrap">${chips}${storyList(list)}
 <p class="houselinks">${SECTIONS.filter(x => x !== s).map(x => `<a href="/${x.slug}/" class="btn">${x.name} →</a>`).join('')}</p></div></section>
 ${newsletterBox()}`,
   }));
+  SUBS[s.slug].forEach(([k, en]) => {
+    const l = list.filter(a => a.sub === k), sc = crumbs([['Home', '/'], [s.name, `/${s.slug}/`], [en, `/${s.slug}/${k}/`]]);
+    write(`${s.slug}/${k}/index.html`, shell({
+      url: `/${s.slug}/${k}/`, title: `${en}: ${s.name} | Zerieb`, desc: `${en} stories in Zerieb's ${s.name} section. ${s.intro}`, noindex: !l.length,
+      extraLd: [sc.ld],
+      body: `${pageHead(sc, `${en}`, s.intro)}
+<section class="light"><div class="wrap">${chips.replace(`href="/${s.slug}/${k}/"`, `href="/${s.slug}/${k}/" class="on"`)}${storyList(l)}
+<p class="houselinks"><a href="/${s.slug}/" class="btn">All ${s.name} →</a></p></div></section>
+${newsletterBox()}`,
+    }));
+  });
 });
 
 const legC = crumbs([['Home', '/'], ['The Ziryab Legacy', '/ziryab-legacy/']]);
@@ -352,10 +353,10 @@ ${newsletterBox()}`,
 // ---------- articles, sitemap, robots ----------
 
 // ---------- Arabic article pages (/ar/magazine/<slug>/) ----------
-const AR_SEC = { fashion: 'أزياء', jewellery: 'مجوهرات', beauty: 'جمال', lifestyle: 'أسلوب حياة' };
+const AR_SEC = { fashion: 'أزياء', jewellery: 'مجوهرات', beauty: 'جمال', lifestyle: 'أسلوب حياة', culture: 'ثقافة' };
 const arDate = d => new Date(d).toLocaleDateString('ar-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const arNav = [['الأزياء', '/ar/#houses'], ['المجوهرات', '/ar/#houses'], ['الجمال', '/ar/#houses'], ['أسلوب الحياة', '/ar/#houses'], ['المجلة', '/ar/#journal'], ['زرياب', '/ar/#legend']];
-const arHeader = enUrl => '<header class="mast" id="mast"><div class="mast-row"><a class="mast-sub" href="/ar/#letter">اشترك</a><a href="/ar/" class="logo" aria-label="زرياب"><img src="/brand/logo-new-light.png" alt="زرياب" width="212" height="64"></a><button class="burger" aria-label="القائمة" aria-expanded="false"><span>القائمة</span><u><i></i><i></i></u></button></div><nav class="mast-nav" aria-label="القائمة الرئيسية"><ul>' + arNav.map(([n, h]) => '<li><a href="' + h + '">' + n + '</a></li>').join('') + '<li><a href="' + enUrl + '" hreflang="en" lang="en">English</a></li></ul></nav></header><div class="mobile-menu" id="mobile-menu">' + arNav.map(([n, h]) => '<a href="' + h + '">' + n + '</a>').join('') + '<a href="' + enUrl + '" hreflang="en" lang="en">English</a></div><script>const m=document.getElementById("mast"),b=document.querySelector(".burger"),de=document.documentElement,f=()=>m.classList.toggle("scrolled",scrollY>(m.classList.contains("scrolled")?10:80)),s=o=>{de.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)};addEventListener("scroll",f,{passive:true});f();b.onclick=()=>s(!de.classList.contains("menu-open"));document.querySelectorAll("#mobile-menu a").forEach(a=>a.onclick=()=>s(false))</script>';
+const arHeader = enUrl => menuBlock('ar', enUrl);
 const arFooter = () => '<footer><img src="/brand/logo-new-light.png" alt="زرياب" width="260" height="78" style="margin:0 auto 1rem"><p class="links"><a href="/ar/">الرئيسية</a><a href="/">English</a></p><small>© ٢٠٢٦ زرياب. جميع الحقوق محفوظة.<br>تصدر عن <span dir="ltr">' + ADDRESS + '</span></small></footer>';
 const arNews = () => '<section class="light" id="letter" style="border-top:1px solid rgba(22,26,23,.1)"><div class="wrap news"><div><h2>الرسالة <em>الموسمية</em></h2><p style="margin-top:1.5rem;opacity:.8">رسالةٌ واحدةٌ مدروسة في كل فصل: الاختيارات والحكاية وما نرتديه تاليًا. لا شيء بينها.</p></div><form action="https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN + '" method="post"><div><label for="e">البريد الإلكتروني *</label><input id="e" name="email" type="email" required></div><button class="btn solid" type="submit">اشترك</button></form></div></section>';
 const arCss = homeCssAr => homeCssAr;
@@ -376,6 +377,31 @@ const articlePageAr = a => {
 };
 
 articles.forEach(a => { articlePage(a); if (a.ar) articlePageAr(a); });
+// ---------- Arabic section, sub-section and magazine pages ----------
+const arPage = ({ url, enUrl, title, desc, body, noindex = false }) => write(url.slice(1) + 'index.html', shell({ url, title, desc, body, noindex })
+  .replace('<html lang="en"', '<html lang="ar" dir="rtl"')
+  .replace(/<header class="mast"[\s\S]*?<\/script>/, arHeader(enUrl))
+  .replace(/<footer>[\s\S]*?<\/footer>/, arFooter())
+  .replace('<link rel="stylesheet" href="/site.css">', '<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/site.css">\n<link rel="stylesheet" href="/site-ar.css">'));
+const arPH = (crumb, h1, dek) => '<section class="pagehead"><div class="wrap"><p class="crumbs">' + crumb + '</p><h1>' + h1 + '</h1>' + (dek ? '<p class="dek">' + dek + '</p>' : '') + '</div></section>';
+const arStories = articles.filter(a => a.ar);
+const arList = list => list.length
+  ? '<div class="posts" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">' + list.map(a => '<a class="post" href="/ar/magazine/' + a.slug + '/"><div class="ph ' + SECTIONS.find(x => x.slug === a.section).g + '" style="background:url(' + MEDIA + '/' + a.image + ') center/cover" role="img" aria-label="' + esc(a.ar.imageAlt) + '"></div><small>' + AR_SEC[a.section] + '</small><h3>' + esc(a.ar.title) + '</h3><p>' + esc(a.ar.dek) + '</p></a>').join('') + '</div>'
+  : '<div class="empty"><p>القصص الأولى في هذا القسم قادمة قريبًا. اشترك في الرسالة الموسمية لتكون أول من يقرؤها.</p><p class="cta"><a href="#letter" class="btn">اشترك ←</a></p></div>';
+SECTIONS.forEach(s => {
+  const list = arStories.filter(a => a.section === s.slug);
+  const chips = k0 => '<p class="subnav">' + SUBS[s.slug].map(([k, , ar]) => '<a href="/ar/' + s.slug + '/' + k + '/"' + (k === k0 ? ' class="on"' : '') + '>' + ar + '</a>').join('') + '</p>';
+  arPage({ url: '/ar/' + s.slug + '/', enUrl: '/' + s.slug + '/', title: s.arName + ': ' + s.arHouse + ' | زرياب', desc: s.arIntro, noindex: !list.length,
+    body: arPH('<a href="/ar/">الرئيسية</a> / ' + s.arName, s.arName + ':<br><em>' + s.arHouse + '</em>', s.arIntro) + '<section class="light"><div class="wrap">' + chips('') + arList(list) + '</div></section>' + arNews() });
+  SUBS[s.slug].forEach(([k, , ar]) => {
+    const l = list.filter(a => a.sub === k);
+    arPage({ url: '/ar/' + s.slug + '/' + k + '/', enUrl: '/' + s.slug + '/' + k + '/', title: ar + ': ' + s.arName + ' | زرياب', desc: ar + '. ' + s.arIntro, noindex: !l.length,
+      body: arPH('<a href="/ar/">الرئيسية</a> / <a href="/ar/' + s.slug + '/">' + s.arName + '</a> / ' + ar, ar, s.arIntro) + '<section class="light"><div class="wrap">' + chips(k) + arList(l) + '<p class="houselinks"><a href="/ar/' + s.slug + '/" class="btn">كل ' + s.arName + ' ←</a></p></div></section>' + arNews() });
+  });
+});
+arPage({ url: '/ar/magazine/', enUrl: '/magazine/', title: 'المجلة | زرياب', desc: 'كل قصص زرياب: أزياء ومجوهرات وجمال وأسلوب حياة وثقافة.',
+  body: arPH('<a href="/ar/">الرئيسية</a> / المجلة', 'المجلة', 'قصصٌ عن الأزياء والمجوهرات والجمال وأسلوب الحياة والثقافة، تُكتب على مهل وتُوثَّق بعناية.') + '<section class="light"><div class="wrap"><p class="subnav">' + SECTIONS.map(s => '<a href="/ar/' + s.slug + '/">' + s.arName + '</a>').join('') + '</p>' + arList(arStories) + '</div></section>' + arNews() });
+
 write('site-ar.css', `/* Arabic article overrides */
 :root{--font-head:'Noto Kufi Arabic',sans-serif;--font-body:'Noto Naskh Arabic',serif;--font-serif:'Noto Naskh Arabic',serif}
 body{font-size:1.08rem;line-height:1.95}
@@ -389,10 +415,16 @@ em{font-style:normal;color:var(--accent)}.light em{color:var(--gold-dark)}
 `);
 articlePage(preview, true);
 
+const has = (s, k, ar) => articles.some(a => a.section === s.slug && (!k || a.sub === k) && (!ar || a.ar));
 const urls = [
-  ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.map(s => [`/${s.slug}/`, '0.8']), ['/ziryab-legacy/', '0.8'], ['/fashion-history/', '0.9'],
+  ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.filter(s => has(s)).map(s => [`/${s.slug}/`, '0.8']),
+  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => has(s, k)).map(([k]) => [`/${s.slug}/${k}/`, '0.6'])),
+  ['/ziryab-legacy/', '0.8'], ['/fashion-history/', '0.9'],
   ['/about/', '0.5'], ['/contact/', '0.4'], ['/editorial-policy/', '0.4'], ['/privacy/', '0.3'],
   ...articles.map(a => [`/magazine/${a.slug}/`, '0.7', false, a.updated || a.date]),
+  ['/ar/magazine/', '0.6'],
+  ...SECTIONS.filter(s => has(s, '', true)).map(s => [`/ar/${s.slug}/`, '0.6']),
+  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => has(s, k, true)).map(([k]) => [`/ar/${s.slug}/${k}/`, '0.5'])),
   ...articles.filter(a => a.ar).map(a => [`/ar/magazine/${a.slug}/`, '0.6', false, a.updated || a.date]),
 ];
 const entry = ([u, p, alt, mod]) => `  <url><loc>${SITE}${u}</loc><lastmod>${mod || TODAY}</lastmod><priority>${p}</priority>${alt
