@@ -11,9 +11,9 @@ const PLACES = [
 ];
 const T = {
   en: { intro: 'Six cities we write about. Each link opens live rooms and prices from booking providers.', see: n => `See hotels in ${n} →`, map: 'Where to stay in Córdoba', title: 'Hotels in Córdoba', note: 'Affiliate links: if you book through them, Zerieb may earn a commission at no extra cost to you. You book and pay on the provider’s website.',
-    ask: 'The hotel map comes from Stay22, which sets cookies and receives data such as your IP address. Do you allow it?', yes: 'Accept', no: 'Reject', off: 'The map is off until you allow Stay22 cookies.', allow: 'Allow and show the map', withdraw: 'Turn off the map', policy: 'Privacy policy' },
+    ask: 'The hotel map uses third-party cookies and shares data such as your IP address. Do you allow them?', yes: 'Accept', no: 'Reject', off: 'The map is off until you allow third-party cookies.', allow: 'Allow and show the map', withdraw: 'Turn off the map', policy: 'Privacy policy' },
   ar: { intro: 'ست مدن نكتب عنها. يفتح كل رابط الغرف والأسعار المتاحة لدى مزوّدي الحجز.', see: n => `فنادق ${n} ←`, map: 'أين تقيم في قرطبة', title: 'فنادق قرطبة', note: 'روابط تسويق بالعمولة: إذا حجزت من خلالها فقد تحصل زرياب على عمولة دون تكلفة إضافية عليك. يتم الحجز والدفع على موقع المزوّد.',
-    ask: 'خريطة الفنادق مقدَّمة من Stay22، وهي تضع ملفات تعريف الارتباط وتتلقى بيانات مثل عنوان IP. هل تسمح بذلك؟', yes: 'أوافق', no: 'أرفض', off: 'الخريطة متوقفة إلى أن تسمح بملفات تعريف الارتباط الخاصة بـ Stay22.', allow: 'اسمح واعرض الخريطة', withdraw: 'إيقاف الخريطة', policy: 'سياسة الخصوصية (بالإنجليزية)' },
+    ask: 'تستخدم خريطة الفنادق ملفات تعريف ارتباط تابعة لأطراف ثالثة وتشارك بيانات مثل عنوان IP. هل تسمح بذلك؟', yes: 'أوافق', no: 'أرفض', off: 'الخريطة متوقفة إلى أن تسمح بملفات تعريف الارتباط التابعة لأطراف ثالثة.', allow: 'اسمح واعرض الخريطة', withdraw: 'إيقاف الخريطة', policy: 'سياسة الخصوصية (بالإنجليزية)' },
 };
 const q = o => new URLSearchParams(o).toString().replace(/&/g, '&amp;');
 const fields = lang => ({ aid: AID, campaign: `zerieb_hotels_${lang}`, currency: 'EUR' });
