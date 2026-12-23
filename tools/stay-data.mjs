@@ -2,17 +2,17 @@
 const AID = 'mypagesllc'; // public: it appears in every link
 const PLACES = [
   // [address Stay22 searches, EN name, EN line, AR name, AR line]
-  ['Córdoba, Spain', 'Córdoba', 'The city where Ziryab made his name. Look near the Mezquita-Cathedral.', 'قرطبة', 'المدينة التي ذاع فيها صيت زرياب. ابحث قرب جامع قرطبة الكبير.'],
-  ['Granada, Spain', 'Granada', 'The Alhambra above, the old Albaicín quarter facing it.', 'غرناطة', 'قصر الحمراء، وقبالته حي البيازين العتيق.'],
+  ['Tangier, Morocco', 'Tangier', 'Where the Mediterranean meets the Atlantic, with the old medina above the port.', 'طنجة', 'حيث يلتقي المتوسط بالأطلسي، ومدينتها العتيقة تطل على الميناء.'],
+  ['Marbella, Spain', 'Marbella', 'White streets in the old town, and the Golden Mile towards Puerto Banús.', 'ماربيا', 'أزقة بيضاء في المدينة القديمة، والميل الذهبي نحو بويرتو بانوس.'],
   ['Marrakech, Morocco', 'Marrakech', 'Riads with inner courtyards, inside the walls of the medina.', 'مراكش', 'رياضات بأفنية داخلية خلف أسوار المدينة العتيقة.'],
   ['Istanbul, Turkey', 'Istanbul', 'From the old city of Sultanahmet to the shores of the Bosphorus.', 'إسطنبول', 'من السلطان أحمد في المدينة القديمة إلى ضفاف البوسفور.'],
   ['Paris, France', 'Paris', 'The historic home of haute couture.', 'باريس', 'الموطن التاريخي للخياطة الراقية.'],
   ['Dubai, United Arab Emirates', 'Dubai', 'From the old trading creek to the newer coast.', 'دبي', 'من الخور التجاري القديم إلى الساحل الحديث.'],
 ];
 const T = {
-  en: { intro: 'Six cities we write about. Each link opens live rooms and prices from booking providers.', see: n => `See hotels in ${n} →`, map: 'Where to stay in Córdoba', title: 'Hotels in Córdoba', note: 'Affiliate links: if you book through them, Zerieb may earn a commission at no extra cost to you. You book and pay on the provider’s website.',
+  en: { intro: 'Six cities to stay in. Each link opens live rooms and prices from booking providers.', see: n => `See hotels in ${n} →`, map: 'Where to stay in Tangier', title: 'Hotels in Tangier', note: 'Affiliate links: if you book through them, Zerieb may earn a commission at no extra cost to you. You book and pay on the provider’s website.',
     ask: 'The hotel map uses third-party cookies and shares data such as your IP address. Do you allow them?', yes: 'Accept', no: 'Reject', off: 'The map is off until you allow third-party cookies.', allow: 'Allow and show the map', withdraw: 'Turn off the map', policy: 'Privacy policy' },
-  ar: { intro: 'ست مدن نكتب عنها. يفتح كل رابط الغرف والأسعار المتاحة لدى مزوّدي الحجز.', see: n => `فنادق ${n} ←`, map: 'أين تقيم في قرطبة', title: 'فنادق قرطبة', note: 'روابط تسويق بالعمولة: إذا حجزت من خلالها فقد تحصل زرياب على عمولة دون تكلفة إضافية عليك. يتم الحجز والدفع على موقع المزوّد.',
+  ar: { intro: 'ست مدن للإقامة. يفتح كل رابط الغرف والأسعار المتاحة لدى مزوّدي الحجز.', see: n => `فنادق ${n} ←`, map: 'أين تقيم في طنجة', title: 'فنادق طنجة', note: 'روابط تسويق بالعمولة: إذا حجزت من خلالها فقد تحصل زرياب على عمولة دون تكلفة إضافية عليك. يتم الحجز والدفع على موقع المزوّد.',
     ask: 'تستخدم خريطة الفنادق ملفات تعريف ارتباط تابعة لأطراف ثالثة وتشارك بيانات مثل عنوان IP. هل تسمح بذلك؟', yes: 'أوافق', no: 'أرفض', off: 'الخريطة متوقفة إلى أن تسمح بملفات تعريف الارتباط التابعة لأطراف ثالثة.', allow: 'اسمح واعرض الخريطة', withdraw: 'إيقاف الخريطة', policy: 'سياسة الخصوصية (بالإنجليزية)' },
 };
 const q = o => new URLSearchParams(o).toString().replace(/&/g, '&amp;');
@@ -22,7 +22,7 @@ export function staySection(lang) {
   const t = T[lang], ar = lang === 'ar';
   const cards = PLACES.map(([address, en, enLine, arName, arLine]) =>
     `<a class="post" href="https://www.stay22.com/allez/roam?${q({ ...fields(lang), lang, address })}" target="_blank" rel="sponsored noopener"><h3>${ar ? arName : en}</h3><p>${ar ? arLine : enLine}</p><p class="stay-go">${t.see(ar ? arName : en)}</p></a>`).join('');
-  const map = q({ ...fields(lang), ljs: lang, viewmode: 'listview', lat: '37.8789', lng: '-4.7794', zoom: '15', maincolor: '0B1F17', hidemainmarker: 'true' });
+  const map = q({ ...fields(lang), ljs: lang, viewmode: 'listview', lat: '35.7806', lng: '-5.8137', zoom: '15', maincolor: '0B1F17', hidemainmarker: 'true' });
   return `<p class="stay-intro">${t.intro}</p><p class="stay-note">${t.note}</p>
 <div class="posts stay">${cards}</div>
 <h2 class="stay-h">${t.map}</h2>

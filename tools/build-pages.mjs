@@ -223,7 +223,7 @@ ${newsletterBox()}`,
   SUBS[s.slug].forEach(([k, en]) => {
     const l = list.filter(a => a.sub === k), stay = k === 'hotels', sc = crumbs([['Home', '/'], [s.name, `/${s.slug}/`], [en, `/${s.slug}/${k}/`]]);
     write(`${s.slug}/${k}/index.html`, shell({
-      url: `/${s.slug}/${k}/`, title: `${en}: ${s.name} | Zerieb`, desc: stay ? 'Hotels in Córdoba, Granada, Marrakech, Istanbul, Paris and Dubai, chosen by city, with live rooms and prices.' : `${en} stories in Zerieb's ${s.name} section. ${s.intro}`, noindex: !l.length && !stay,
+      url: `/${s.slug}/${k}/`, title: `${en}: ${s.name} | Zerieb`, desc: stay ? 'Hotels in Tangier, Marbella, Marrakech, Istanbul, Paris and Dubai, chosen by city, with live rooms and prices.' : `${en} stories in Zerieb's ${s.name} section. ${s.intro}`, noindex: !l.length && !stay,
       extraLd: [sc.ld],
       body: `${pageHead(sc, `${en}`, s.intro)}
 <section class="light"><div class="wrap">${chips.replace(`href="/${s.slug}/${k}/"`, `href="/${s.slug}/${k}/" class="on"`)}${stay ? staySection('en') : ''}${!stay || l.length ? storyList(l) : ''}
