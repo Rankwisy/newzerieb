@@ -2,6 +2,7 @@
 // Usage (from the repo root): node tools/build-pages.mjs
 // Add stories by editing tools/articles.json, then re-run. No dependencies.
 import './build-home.mjs';
+import { staySection, STAY_CSS } from './stay-data.mjs';
 import { SECTIONS, SUBS, menuBlock } from './menu-data.mjs';
 import { INTRO, CATEGORIES, PERIODS, TIMELINE, SOURCES } from './archive-data.mjs';
 import fs from 'fs';
@@ -76,7 +77,7 @@ body{padding-top:9.5rem}@media(max-width:767px){body{padding-top:4.6rem}}
 .cta{margin-top:2.5rem}
 .houselinks{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:3.5rem}
 `;
-write('site.css', homeCss.trim() + '\n' + extraCss);
+write('site.css', homeCss.trim() + '\n' + extraCss + STAY_CSS);
 
 // ---------- page shell ----------
 const NAV = [['Magazine', '/magazine/'], ['Ziryab Legacy', '/ziryab-legacy/'], ['About', '/about/'], ['Contact', '/contact/']];
@@ -220,12 +221,12 @@ SECTIONS.forEach(s => {
 ${newsletterBox()}`,
   }));
   SUBS[s.slug].forEach(([k, en]) => {
-    const l = list.filter(a => a.sub === k), sc = crumbs([['Home', '/'], [s.name, `/${s.slug}/`], [en, `/${s.slug}/${k}/`]]);
+    const l = list.filter(a => a.sub === k), stay = k === 'hotels', sc = crumbs([['Home', '/'], [s.name, `/${s.slug}/`], [en, `/${s.slug}/${k}/`]]);
     write(`${s.slug}/${k}/index.html`, shell({
-      url: `/${s.slug}/${k}/`, title: `${en}: ${s.name} | Zerieb`, desc: `${en} stories in Zerieb's ${s.name} section. ${s.intro}`, noindex: !l.length,
+      url: `/${s.slug}/${k}/`, title: `${en}: ${s.name} | Zerieb`, desc: stay ? 'Hotels in Córdoba, Granada, Marrakech, Istanbul, Paris and Dubai, chosen by city, with live rooms and prices.' : `${en} stories in Zerieb's ${s.name} section. ${s.intro}`, noindex: !l.length && !stay,
       extraLd: [sc.ld],
       body: `${pageHead(sc, `${en}`, s.intro)}
-<section class="light"><div class="wrap">${chips.replace(`href="/${s.slug}/${k}/"`, `href="/${s.slug}/${k}/" class="on"`)}${storyList(l)}
+<section class="light"><div class="wrap">${chips.replace(`href="/${s.slug}/${k}/"`, `href="/${s.slug}/${k}/" class="on"`)}${stay ? staySection('en') : ''}${!stay || l.length ? storyList(l) : ''}
 <p class="houselinks"><a href="/${s.slug}/" class="btn">All ${s.name} →</a></p></div></section>
 ${newsletterBox()}`,
     }));
@@ -395,8 +396,8 @@ SECTIONS.forEach(s => {
     body: arPH('<a href="/ar/">الرئيسية</a> / ' + s.arName, s.arName + ':<br><em>' + s.arHouse + '</em>', s.arIntro) + '<section class="light"><div class="wrap">' + chips('') + arList(list) + '</div></section>' + arNews() });
   SUBS[s.slug].forEach(([k, , ar]) => {
     const l = list.filter(a => a.sub === k);
-    arPage({ url: '/ar/' + s.slug + '/' + k + '/', enUrl: '/' + s.slug + '/' + k + '/', title: ar + ': ' + s.arName + ' | زرياب', desc: ar + '. ' + s.arIntro, noindex: !l.length,
-      body: arPH('<a href="/ar/">الرئيسية</a> / <a href="/ar/' + s.slug + '/">' + s.arName + '</a> / ' + ar, ar, s.arIntro) + '<section class="light"><div class="wrap">' + chips(k) + arList(l) + '<p class="houselinks"><a href="/ar/' + s.slug + '/" class="btn">كل ' + s.arName + ' ←</a></p></div></section>' + arNews() });
+    arPage({ url: '/ar/' + s.slug + '/' + k + '/', enUrl: '/' + s.slug + '/' + k + '/', title: ar + ': ' + s.arName + ' | زرياب', desc: ar + '. ' + s.arIntro, noindex: !l.length && k !== 'hotels',
+      body: arPH('<a href="/ar/">الرئيسية</a> / <a href="/ar/' + s.slug + '/">' + s.arName + '</a> / ' + ar, ar, s.arIntro) + '<section class="light"><div class="wrap">' + chips(k) + (k === 'hotels' ? staySection('ar') : '') + (k !== 'hotels' || l.length ? arList(l) : '') + '<p class="houselinks"><a href="/ar/' + s.slug + '/" class="btn">كل ' + s.arName + ' ←</a></p></div></section>' + arNews() });
   });
 });
 arPage({ url: '/ar/magazine/', enUrl: '/magazine/', title: 'المجلة | زرياب', desc: 'كل قصص زرياب: أزياء ومجوهرات وجمال وأسلوب حياة وثقافة.',
@@ -418,13 +419,13 @@ articlePage(preview, true);
 const has = (s, k, ar) => articles.some(a => a.section === s.slug && (!k || a.sub === k) && (!ar || a.ar));
 const urls = [
   ['/', '1.0', true], ['/magazine/', '0.9'], ...SECTIONS.filter(s => has(s)).map(s => [`/${s.slug}/`, '0.8']),
-  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => has(s, k)).map(([k]) => [`/${s.slug}/${k}/`, '0.6'])),
+  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => k === 'hotels' || has(s, k)).map(([k]) => [`/${s.slug}/${k}/`, '0.6'])),
   ['/ziryab-legacy/', '0.8'], ['/fashion-history/', '0.9'],
   ['/about/', '0.5'], ['/contact/', '0.4'], ['/editorial-policy/', '0.4'], ['/privacy/', '0.3'],
   ...articles.map(a => [`/magazine/${a.slug}/`, '0.7', false, a.updated || a.date]),
   ['/ar/magazine/', '0.6'],
   ...SECTIONS.filter(s => has(s, '', true)).map(s => [`/ar/${s.slug}/`, '0.6']),
-  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => has(s, k, true)).map(([k]) => [`/ar/${s.slug}/${k}/`, '0.5'])),
+  ...SECTIONS.flatMap(s => SUBS[s.slug].filter(([k]) => k === 'hotels' || has(s, k, true)).map(([k]) => [`/ar/${s.slug}/${k}/`, '0.5'])),
   ...articles.filter(a => a.ar).map(a => [`/ar/magazine/${a.slug}/`, '0.6', false, a.updated || a.date]),
 ];
 const entry = ([u, p, alt, mod]) => `  <url><loc>${SITE}${u}</loc><lastmod>${mod || TODAY}</lastmod><priority>${p}</priority>${alt
