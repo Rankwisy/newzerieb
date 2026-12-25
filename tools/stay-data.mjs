@@ -21,7 +21,7 @@ const fields = lang => ({ aid: AID, campaign: `zerieb_hotels_${lang}`, currency:
 
 export function staySection(lang) {
   const t = T[lang], ar = lang === 'ar';
-  const src = address => `https://www.stay22.com/embed/gm?${q({ ...fields(lang), ljs: lang, viewmode: 'listview', address, maincolor: '0B1F17', hidemainmarker: 'true' })}`;
+  const src = address => `https://www.stay22.com/embed/gm?${q({ ...fields(lang), ljs: lang, viewmode: 'listview', address, maincolor: '0B1F17', hidemainmarker: 'true', hideallezbutton: 'true', hidebrandlogo: 'true', hidefooter: 'true' })}`;
   const cards = PLACES.map(([address, en, enLine, arName, arLine]) => {
     const n = ar ? arName : en;
     return `<button type="button" class="post" data-src="${src(address)}" data-h="${t.map(n)}" data-title="${t.title(n)}"><h3>${n}</h3><p>${ar ? arLine : enLine}</p><p class="stay-go">${t.see(n)}</p></button>`;
