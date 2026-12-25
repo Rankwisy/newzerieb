@@ -238,7 +238,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){close();s(false)}})})()</scr
       <h2>The <em>seasonal</em><br>letter</h2>
       <p style="margin-top:1.5rem;opacity:.8">One considered email each season: the edit, the story and what to wear next. Nothing in between.</p>
     </div>
-    <form action="https://buttondown.com/api/emails/embed-subscribe/zerieb"" method="post">
+    <form action="https://buttondown.com/api/emails/embed-subscribe/zerieb" method="post">
       <div><label for="e">Email *</label><input id="e" name="email" type="email" required></div>
       <button class="btn solid" type="submit">Subscribe</button>
     </form>
@@ -262,5 +262,6 @@ de.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="/site.js" defer></script>
 </body>
 </html>

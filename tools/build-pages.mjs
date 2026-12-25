@@ -124,6 +124,7 @@ ${extraLd.join('\n')}
 ${banner}${header()}
 ${body}
 ${footer()}
+<script src="/site.js" defer></script>
 </body>
 </html>
 `;
@@ -157,7 +158,7 @@ const articlePage = (a, preview = false) => {
 <section class="light"><div class="wrap"><article class="prose">
 <figure><img src="${MEDIA}/${a.image}" alt="${esc(a.imageAlt)}" width="1000" height="1333" loading="eager"><figcaption>${esc(a.imageCredit)}</figcaption></figure>
 ${a.body}
-${a.sources && a.sources.length ? `<h2>Sources</h2><ol class="sources">${a.sources.map(x => `<li>${x.url ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>` : esc(x.label)}</li>`).join('')}</ol>` : ''}
+${a.sources && a.sources.length ? `<h2>Sources</h2><ol class="sources">${a.sources.map(x => `<li>${esc(x.label)}</li>`).join('')}</ol>` : ''}
 <div class="authorbox"><strong>${esc(a.author)}</strong><br>${esc(a.authorBio || 'Writes for Zerieb.')}</div>
 ${a.disclosure ? `<p class="note" style="margin-top:1.5rem">${esc(a.disclosure)}</p>` : ''}
 </article>
@@ -249,7 +250,7 @@ write('ziryab-legacy/index.html', shell({
 <section class="light"><div class="wrap"><div class="prose">
 <p>Ziryab is traditionally credited with changes in music, dress, grooming and the table at the court of Córdoba. Many of these attributions come from later accounts, and historians debate them. This series treats them with care.</p>
 <h2>How we write it</h2>
-<ul><li>We separate modern scholarship, primary evidence, later historical accounts and popular retellings.</li><li>We say "traditionally credited" when the evidence is uncertain, and never present a contested anecdote as settled fact.</li><li>We link the sources next to the claims they support.</li></ul>
+<ul><li>We separate modern scholarship, primary evidence, later historical accounts and popular retellings.</li><li>We say "traditionally credited" when the evidence is uncertain, and never present a contested anecdote as settled fact.</li><li>We name the sources for the claims they support.</li></ul>
 <h2>The five stories</h2></div>
 <ol class="legacy-list" style="max-width:720px;margin-left:auto;margin-right:auto">${legacy.map(([t, k]) => `<li><span>${t}</span><small>${k}</small></li>`).join('')}</ol></div></section>
 ${newsletterBox()}`,
@@ -288,8 +289,8 @@ textPage('/editorial-policy/', 'Editorial Policy | Zerieb',
 <h2>Independence</h2>
 <p>Zerieb decides what to cover. Brands, advertisers and partners do not approve or influence our editorial judgement, and we do not sell positive coverage.</p>
 <h2>Original work and sources</h2>
-<p>We publish our own reporting, research, interviews, guides and clearly attributed curation. We use other publishers to discover stories, not to copy them. When we summarise another publisher's work we link to it and add something useful. We do not republish full articles, paywalled text or images without permission.</p>
-<ul><li>Every substantial story keeps a source log: the source URL, the date we accessed it, the claim it supports, the author and the image rights.</li><li>We link sources near the claims they support.</li><li>Each story has a named author and a date.</li></ul>
+<p>We publish our own reporting, research, interviews, guides and clearly attributed curation. We use other publishers to discover stories, not to copy them. When we summarise another publisher's work we name it and add something useful. We do not republish full articles, paywalled text or images without permission.</p>
+<ul><li>Every substantial story keeps a source log: the source URL, the date we accessed it, the claim it supports, the author and the image rights.</li><li>We name the sources for the claims they support.</li><li>Each story has a named author and a date.</li></ul>
 <h2>History and contested claims</h2>
 <p>We separate modern scholarship, primary evidence, later historical accounts and popular retellings. We write "traditionally credited" where evidence is uncertain and we do not present contested anecdotes as established fact.</p>
 <h2>Images</h2>
@@ -312,19 +313,19 @@ textPage('/privacy/', 'Privacy Policy | Zerieb',
 <p>We do not use analytics, and Zerieb sets no cookies of its own.</p>
 <p>Our <a href="/lifestyle/hotels/">Hotels page</a> can show a live map and hotel list from a third-party travel affiliate service. It is switched off until you accept. If you accept, that service and the booking providers it shows may set third-party cookies and receive data such as your IP address, browser details and the page you came from, under their own privacy policies. We remember your choice in your browser's local storage.</p>
 <p>You can change your mind at any time with "Turn off the map" under the map. This stops the map from loading again; cookies already set can be deleted in your browser settings.</p>
-<p>The hotel links on that page are affiliate links. Following one takes you through that service to the booking provider, which may set cookies to record that the visit came from us.</p>
+<p>The hotel map on that page is an affiliate map. Choosing a room opens the booking provider’s page, which may set cookies to record that the visit came from us.</p>
 <h2>Why we use your data</h2>
 <p>To send the newsletter you asked for (your consent), to answer your messages (our legitimate interest in running the magazine), and to keep the site secure and working.</p>
 <h2>Who we share it with</h2>
 <p>We share data only with the service providers that run the site, the newsletter and our email, under their own privacy terms. We do not sell your personal data.</p>
 <h2>Third-party links</h2>
-<p>Our stories link to other sites, including affiliate links, which have their own privacy policies.</p>
+<p>Booking providers reached through the hotel map have their own privacy policies.</p>
 <h2>How long we keep it</h2>
 <p>Newsletter addresses are kept until you unsubscribe. Messages are kept as long as needed to deal with them and for a reasonable period afterwards.</p>
 <h2>Your rights</h2>
 <p>You can ask us to access, correct or delete your data, to restrict or object to its use, and to withdraw consent at any time. Contact us to do so. You can also complain to your local data protection authority.</p>
 <h2>Changes</h2>
-<p>We will update this page when our practices change. Last updated: 23 December 2026.</p>`);
+<p>We will update this page when our practices change. Last updated: 25 December 2026.</p>`);
 
 
 // ---------- /fashion-history/ (The Zerieb Archive) ----------
@@ -350,7 +351,7 @@ ${archCats}
 <p class="lead" style="max-width:640px">These are starting points for stories, not a straight line from one city to the next. Ideas, textiles and techniques moved along trade routes and between courts in many directions, and different civilizations developed their own traditions of dress in parallel.</p>
 <ol class="arch-timeline">${TIMELINE.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>
 <section class="light"><div class="wrap"><div class="prose"><h2>How we write history</h2><p>We separate documented history from later accounts and legend, and we say so when a claim is traditional or disputed. We use museum and scholarly references, and we never copy other publications. See our <a href="/editorial-policy/">editorial policy</a> and <a href="/ziryab-legacy/">The Ziryab Legacy</a>.</p>
-<h2>Starting references</h2><ol class="sources">${SOURCES.filter(s => s.url).map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ol></div></div></section>
+<h2>Starting references</h2><ol class="sources">${SOURCES.filter(s => s.url).map(s => `<li>${esc(s.label)}</li>`).join('')}</ol></div></div></section>
 ${newsletterBox()}`,
 }));
 
@@ -368,7 +369,7 @@ const articlePageAr = a => {
   const t = a.ar, s = SECTIONS.find(x => x.slug === a.section), url = '/ar/magazine/' + a.slug + '/', enUrl = '/magazine/' + a.slug + '/';
   const body = '<section class="pagehead" style="padding-bottom:3rem"><div class="wrap" style="max-width:720px"><p class="crumbs"><a href="/ar/">الرئيسية</a> / ' + esc(AR_SEC[a.section]) + '</p><span class="eyebrow">— ' + esc(AR_SEC[a.section]) + '</span><h1 style="font-size:clamp(2rem,5vw,3.2rem)">' + esc(t.title) + '</h1><p class="dek">' + esc(t.dek) + '</p><p class="byline">بقلم ' + esc(t.author) + ' · <time datetime="' + a.date + '">' + arDate(a.date) + '</time> · ' + t.readingTime + ' دقائق للقراءة · <a href="' + enUrl + '" hreflang="en" lang="en">Read in English</a></p></div></section>'
     + '<section class="light"><div class="wrap"><article class="prose"><figure><img src="' + MEDIA + '/' + a.image + '" alt="' + esc(t.imageAlt) + '" width="1000" height="1333" loading="eager"><figcaption>' + esc(t.imageCredit) + '</figcaption></figure>' + t.body
-    + (a.sources && a.sources.length ? '<h2>المصادر</h2><ol class="sources" dir="ltr" style="text-align:left">' + a.sources.map(x => '<li>' + (x.url ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.label) + '</a>' : esc(x.label)) + '</li>').join('') + '</ol>' : '')
+    + (a.sources && a.sources.length ? '<h2>المصادر</h2><ol class="sources" dir="ltr" style="text-align:left">' + a.sources.map(x => '<li>' + esc(x.label) + '</li>').join('') + '</ol>' : '')
     + '<div class="authorbox"><strong>' + esc(t.author) + '</strong><br>' + esc(t.authorBio) + '</div></article></div></section>' + arNews();
   const ldA = ld({ '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.dek, inLanguage: 'ar', image: MEDIA + '/' + a.image, datePublished: a.date, dateModified: a.updated || a.date, author: { '@type': 'Organization', name: t.author }, publisher: { '@type': 'Organization', name: 'Zerieb', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png' } }, mainEntityOfPage: SITE + url });
   const html = shell({ url, title: t.title + ' | زرياب', desc: t.dek, body, extraLd: [ldA], image: MEDIA + '/' + a.image, ogType: 'article',
